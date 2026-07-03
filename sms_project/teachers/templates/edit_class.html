@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>St Irene Academy-Edit a class</title>  
+    </head>
+    <body>
+        <div class="add-teacher">
+            <p>update the form below to edit class: <strong>{{student_class.name}}</strong></p>
+            <form  method="post">
+                <p>Fill the form below to add a class</p>
+                {%csrf_token%}
+                <h3>Name of the Class</h3>
+                {{ form.name.label_tag}}
+                {{ form.name}}
+                <hr>
+                <h3>List of subjects</h3>
+                {{form.subjects.label_tag}}
+                {{form.subjects}}
+                
+                <button type="submit">UPDATE</button>
+                <a href="{%url 'teachers:class_list'%}">cancel</a>
+            </form>
+        </div>
+    </body>
+    
+</html>

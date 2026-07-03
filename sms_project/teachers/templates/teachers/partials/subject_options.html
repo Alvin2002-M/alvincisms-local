@@ -1,0 +1,7 @@
+<option value="">---------</option>
+
+{% for subject in subjects %}
+<option value="{{ subject.id }}">
+    {{ subject.name }}
+</option>
+{% endfor %}

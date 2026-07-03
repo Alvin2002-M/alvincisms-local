@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - Add a fee category</title>
+    </head>
+    <body>
+        <div class="feecategory-info">
+            <h1>ST IRENE ACADEMY</h1>
+
+        </div>
+        <div class="add-feecategory">
+            <form method="post">
+                {%csrf_token%}
+                <h3><strong>Fee Category Name</strong></h3>
+                {{form.name.label_tag}}
+                {{form.name}}
+                <hr>
+                <p>ARE SURE YOU WANT TO ADD THIS Fee Category? <button type="submit">YES,ADD</button></p>
+            </form>
+            <a href="{%url 'fees:fee_category_list'%}">Back</a>
+
+        </div>
+    </body>
+    
+</html>

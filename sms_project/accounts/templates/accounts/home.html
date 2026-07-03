@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>ST IRENE ACADEMY</title>
+
+    </head>
+    <body>
+
+        <h2>ST IRENE ACADEMY</h2>
+        <form method="post">
+            {% csrf_token %}
+            
+            <label for="username">USERNAME</label>
+            <input type="text" name="username" class="username"><br>
+
+            <label for="password">PASSWORD</label>
+            <input type="text" name="password" class="password"><br>
+
+            <button type="submit">LOGIN</button>
+
+        </form>
+        <a href="{% url 'accounts:register'%}">Register</a><br>
+        <div>
+            <p>MISSION: TO INSPIRE AND ENLIGHTEN STUDENTS INTO FUTURE LEADERS<br>
+                             AND SUCCESSFUL CAREERS
+            </p>
+            <P>VISION: TO BE THE SOURCE OF ELITE MINDS AND HOME OF TALENTS<br>
+                         THROUGH PROVISION OF OUSTANDING EDUCATION
+
+                                 
+            </P>
+            <P>SCHOOL MOTTO: IN UNITY IS STRENGTH</P>
+        </div>
+    </body>
+
+</html>

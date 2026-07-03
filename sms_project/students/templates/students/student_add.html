@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - Add a student</title>
+    </head>
+    <body>
+        <div class="add-info">
+            <h1>ST IRENE ACADEMY</h1>
+
+        </div>
+        <div class="add-student">
+            <form method="post">
+                {%csrf_token%}
+                {{ form.as_p }}
+                <p>ARE SURE YOU WANT TO ADD THIS STUDENT? <button type="submit">YES,ADD</button></p>
+            </form>
+            <a href="{%url 'students:student_list'%}">Back</a>
+
+        </div>
+    </body>
+    
+</html>

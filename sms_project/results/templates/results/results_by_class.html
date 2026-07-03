@@ -1,0 +1,115 @@
+{%load custom_filters%}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+          <meta charset="utf-8">
+          <title>Results for {{result_class.name}}</title>
+
+    </head>
+    <body>
+        <div class="school-info">
+            <h2>{{settings.school_name}}</h2>
+            <p>CLASS: <strong>{{result_class.name}}</strong></p>
+            <p>EXAM: <strong>{{exam.name}}</strong></p>
+            <p>EXAM TERM: <strong>{{exam.term}}</strong></p>
+            <p>EXAM YEAR: <strong>{{exam.year}}</strong></p>
+            <p>STUDENTS WHO SAT FOR EXAM:<strong>{{student_count}}</strong> out of <strong>{{student_no}}</strong></p>
+            <p>CLASS MEAN SCORE: <strong>{{class_average}}</strong></p>
+            <p>CLASS MODE LEVEL: <strong>{{class_level}}</strong></p>
+        </div>
+        <div>
+            <h3>studentresults</h3>
+        </div>
+
+            
+        <div class=" no-print hide-scores">
+            {% if SHOW_NUMERIC_SCORES %}
+                <a href="?show_scores=0{% if selected_stream %}&stream={{selected_stream}}{% endif %}">Hide Scores (CBC Mode)</a>
+            {% else %}
+                <a href="?show_scores=1{% if selected_stream %}&stream={{selected_stream}}{% endif %}">Show Scores</a>
+            {% endif %}
+            <form method="get">
+                <label for="stream"></label>
+                <select name="stream" id="stream" onchange="this.form.submit()">
+                   <option value="">--ALL STREAMS--</option>
+                   {%for st in streams%}
+                   <option value="{{st}}" {%if selected_stream == st %}selected{%endif%}>{{st}}</option>
+                   {%endfor%}
+                </select>
+            </form>
+            
+        </div>
+        
+        <div class="performance-table">
+                <p><strong>CLASS PERFORMANCE ACROSS SUBJECTS</strong></p>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th><strong>SUBJECT</strong></th>
+                            {%for s in subject_summaries%}
+                            <th>{{s.subject.name}}</th>
+                            {%endfor%}
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {%if SHOW_NUMERIC_SCORES%}
+                            <td>Subject Average</td>
+                            {%else%}
+                            <td>Subject_level</td>
+                            {%endif%}
+                        {%for s in subject_summaries%}
+                           {%if SHOW_NUMERIC_SCORES%}
+                           <td><strong>{{s.subject_mean|floatformat:2}}</strong></td>
+                           {%else%}
+                           <td><strong>{{s.subject_level}}</strong></td> 
+                           {%endif%}                             
+                        {%endfor%}
+                    </tbody>
+                </table>
+        </div>
+
+        <div class="table">
+                <table border="1" >
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>class</th>
+                            {%for subject in subjects%}
+                            <th>{{ subject.name }}</th>
+                            {%endfor%}
+                            <th>Overall</th>
+                        </tr>        
+                    </thead>
+                    <tbody>
+                        {% for result in results_data %}
+                        <tr>
+                            
+                            <td>{{result.student.first_name }} {{ result.student.last_name }}</td>
+                            <td>{{result.student.student_class}}{{result.student.stream}}</td>
+                            {% for subject in subjects %} 
+                            {% with data=result.subjects|get_item:subject.id %}                           
+                              {% if SHOW_NUMERIC_SCORES %}
+                              
+                            <td>{{data.score|floatformat:2}}</td>
+                              {% else %}
+                            <td>{{data.level}}</td>
+                              
+                              {% endif %}
+                            {% endwith %}
+                            {% endfor %}
+                            {% if SHOW_NUMERIC_SCORES %}
+                            <td><strong>{{result.overall_average|floatformat:2}}</strong></td>
+                            {%else%}
+                            <td><strong>{{ result.overall_level }}</strong></td>
+                            {%endif%}
+            
+                        </tr>        
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+        </div>
+    </body>
+    
+</html>

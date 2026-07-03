@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - Delete class teacher</title>
+    </head>
+    <body>
+        <div class="delete-class-teacher">
+            <h2>ST IRENE ACADEMY</h2>
+           
+        </div>
+        <div class="edit-form">
+            <form method="post">
+                {%csrf_token%}
+                <p>Are you sure you want to delete teacher: <br><strong>{{class_teacher.teacher.first_name}} {{class_teacher.teacher.last_name}}</strong>?</p>
+                <button type="submit">Yes,Delete</button>
+                <a href="{%url 'teachers:class_teachers_list'%}">Cancel</a>
+            </form>
+        </div>
+    </body>
+</html>

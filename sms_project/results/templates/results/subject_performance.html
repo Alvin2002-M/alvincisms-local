@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>TEACHER {{teacher.first_name}} {{teacher.last_name}} subjects performance</title>
+    </head>
+    <body>
+        <div><h3>{{settings.school_name}}</h3>
+        </div>
+         <div class="hide-scores">
+            {% if SHOW_NUMERIC_SCORES %}
+                    <a href="?show_scores=0{% if selected_assignment %}&assignment={{selected_assignment.id}}{% endif %}"
+                    >Hide Scores (CBC Mode)</a>
+            {% else %}
+                <a href="?show_scores=1{% if selected_assignment %}&assignment={{selected_assignment.id}}{% endif %}"
+                >Show Scores</a>
+            {% endif %}
+        </div>
+
+        <div>
+
+            <form  method="get">
+                 <label for="assignment">Assignments</label>
+                 <select name="assignment" id="assignment" onchange="this.form.submit()">
+                    <option value="">--ALL ASSIGNMENTS--</option>
+                    {%for a in assignments%}
+                    <option value="{{a.id}}" {% if selected_assignment and selected_assignment.id == a.id %}selected{%endif%} >{{a}}</option>
+                    {%endfor%}
+                 </select>
+
+                 <input type="text" name="search" class="subject-performance" placeholder="name or admission_num" value="{{search_query|default:''}}">
+                 <button type="submit">search</button>
+
+            </form>
+           
+        </div>
+       
+        <div>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Class</th>
+
+                        {% if SHOW_NUMERIC_SCORES %}
+                        <th>Subject mean</th>
+                        {% endif %}
+
+                        {% if not SHOW_NUMERIC_SCORES %}
+                        <th>Subject level</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{selected_assignment.subject}}</td>
+                        <td>{{selected_assignment.student_class}}{{selected_assignment.stream}}</td>
+                        {% if SHOW_NUMERIC_SCORES %}
+                        <td>{{subject_result.subject_mean|floatformat:2}}</td>
+                        {% endif %}
+                        
+                        {% if not SHOW_NUMERIC_SCORES %}
+                        <td>{{subject_result.subject_level}}</td>
+                        {% endif %}
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

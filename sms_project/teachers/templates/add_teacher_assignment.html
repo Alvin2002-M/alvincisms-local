@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Add teacher assignment</title>
+    <script src="{% static 'js/htmx.min.js' %}"></script>
+</head>
+
+<body>
+    {% if form.errors %}
+    <div>
+        {{ form.errors }}
+    </div>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <h3>Teacher</h3>
+    {{form.teacher.label_tag}}
+    {{form.teacher}}
+    <hr>
+    <h3>Class</h3>
+    <!-- CLASS FIELD WITH HTMX -->
+    <select name="student_class"
+            id="id_student_class"
+            hx-get="{% url 'teachers:load_subjects' %}"
+            hx-trigger="change"
+            hx-target="#id_subject"
+            hx-swap="innerHTML">
+
+        {% for value, label in form.student_class.field.choices %}
+            <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+    </select>
+    <hr>    
+    <h3>Stream</h3>
+    <!-- STREAM FIELD -->
+    {{form.stream.label_tag}}
+    {{form.stream}}
+    <hr>
+    <h3>Subject</h3>
+    <!-- SUBJECT FIELD -->
+    <select name="subject" id="id_subject">
+        <option value="">---------</option>
+    </select>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

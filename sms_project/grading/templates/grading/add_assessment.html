@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - add assessment</title>
+    </head>
+    <body>
+        <div class="assessment-info">
+            <h2>ST IRENE ACADEMY</h2>
+        </div>
+        <div class="add-assessment">
+            <form method="post">
+                 {%csrf_token%}
+                 <h3>Name of the assessment</h3>
+                 {{ form.name.label_tag }}
+                 {{ form.name }}
+                 <hr>
+                 <h3>weight of the assessment(% i.e 30,25,20 etc)</h3>
+                 {{ form.weight.label_tag }}
+                 {{ form.weight }}
+                 <hr>
+                 <h3>order of the assessment</h3>
+                 {{ form.order.label_tag }}
+                 {{ form.order }}
+
+                 <button type="submit">add</button>
+
+            </form>
+            <a href="{%url 'grading:settings'%}">Back</a>
+           
+        </div>
+    </body>
+</html>

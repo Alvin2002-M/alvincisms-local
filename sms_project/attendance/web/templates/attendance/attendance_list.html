@@ -1,0 +1,95 @@
+{% load custom_filters %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title> Students attendance list </title>
+        <link rel="stylesheet" href="{% static  'attendance/style5.css' %}">
+    </head>
+
+    <body>
+        <div class="header_1">
+            <h1>ST IRENE ACADEMY</h1>
+            <h2>{% if selected_class %}
+                Attendance list  - {{selected_class}}
+                {% elif selected_class and selected_stream %}
+                Attendance List - {{selected_class}} {{selected_stream}}
+                {% else %}
+                Students Attendance List
+                {% endif %}
+            </h2>
+        </div>
+
+        <div class="filter_section">
+            <form action="" method="get">
+                <label for="class">CLASS</label>
+                <select name="class" id="class" onchange="this.form.submit()">
+                    <option value="">--ALL CLASSES--</option>
+                    {% for cls in classes %}
+                    <option value="{{cls}}" {% if selected_class == cls %}selected{% endif %}>{{cls}}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="stream">STREAM</label>
+                <select name="stream" id="stream" onchange="this.form.submit()">
+                    <option value="">--ALL STREAMS--</option>
+                    {% for st in streams %}
+                    <option value="{{st}}" {% if selected_stream == st %}selected{% endif %}>{{st}}</option>
+                    {% endfor %}
+                </select>
+                
+                <input type="search" name="search" placeholder="Name or admission_num" value="{{search_query|default:''}}">
+                <button type="submit" class="srch">search</button>
+
+            </form>
+            
+
+            <div class="table-att">
+                <form action="" method="post">
+                    
+                    {%csrf_token%}
+                    <h3>{{ attlist.date }}-{{ attlist.term }}-{{attlist.year}}</h3>
+                    
+                    <table border="1">
+                        <thead>
+                            {% if students %}
+                            <tr>
+                                <th > Name </th>
+                                <th >admission_num</th>
+                                <th >Class</th>
+                                {% for status in statuses %}
+                                <th>{{ status.name }}</th>
+                                {% endfor %}
+                            </tr>
+                            {% endif %}
+                        </thead>
+                        {% for student in students %}
+                    
+                        <tbody>                            
+                            <tr>
+                                <td>{{student.first_name}} {{student.last_name}}</td>
+                                <td>{{student.admission_num}}</td>
+                                <td>{{student.student_class}} {{student.stream}}</td>
+                                {%for status in statuses %}                                    
+                                <td>                                    
+                                    <input type="radio"
+                                    name="tick_{{student.id}}"
+                                    value="{{status.id}}"                                    
+                                    {%  if attend_dict|get_item:student.id == status.id  %}checked{% endif %}>                                    
+                                </td>
+                                {%endfor%}                                     
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">NO student attendance yet</td>
+                            </tr>                             
+                        {%endfor%}
+                        </tbody>                         
+                    </table>
+                    <button type="submit" >save attendance</button>
+                </form>
+            </div>
+        </div>
+    </body>
+                                

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - school grading system settings</title>
+    </head>
+    <body>
+        <div class="settings-info">
+            <h1>ST IRENE ACADEMY</h1>
+            <P>HELLO ADMIN ; WELCOME TO ALVINCI SCHOOL GRADING SYSTEM SETTING SPACE</P>
+        </div>
+        <div class="settings">
+            <meta charset="UTF-8">
+            <form method="Post">
+                {% csrf_token %}
+
+                <h3>Academic Setup</h3>
+                {{ form.curriculum_type.label_tag }}
+                {{ form.curriculum_type }}
+    
+
+                <hr>
+
+                <h3>Type of the school</h3>
+                {{ form.school_type.label_tag}}
+                {{ form.school_type}}
+
+                <hr>
+
+                <h3>Name of the school</h3>
+                {{form.school_name.label_tag}}
+                {{form.school_name}}
+
+                <hr>
+
+                <h3>Calculation Rules</h3>
+                {{ form.calculation_method.label_tag }}
+                {{ form.calculation_method }}
+
+               <hr>
+
+               <h3>Ranking Rules</h3>
+               {{ form.ranking_method.label_tag }}
+               {{ form.ranking_method }}
+
+               {{ form.show_position.label_tag }}
+               {{ form.show_position }}
+
+               <hr>
+
+               <h3>Pass Rules</h3>
+               {{ form.pass_mark.label_tag }}
+               {{ form.pass_mark }}
+
+              <hr>
+
+        
+
+              <button type="submit">Save Settings</button>
+
+            </form>
+    
+
+        </div>
+    </body>
+    
+</html>

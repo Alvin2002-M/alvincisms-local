@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Attendance list storage</title>
+    </head>
+    <div class="list-info">
+        <h2>St Irene Academy</h2>
+        <a href="{%url 'attendance:add_attlist'%}">Add List</a>
+
+    </div>
+    <div class="filter-section">
+        <input type="text" name="search" placeholder="enter date" value="{{search_query|default:''}}">
+        <button type="submit">search</button>
+    </div>
+
+    <div class="table">
+        <table border="1">
+            <thead>
+            <tr>
+                <th>Date</th>
+                <th>Term</th>
+                <th>Year</th>
+                <th>Attendance</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for attlist in attlists %}
+            <tr>
+                <td>{{attlist.date}}</td>
+                <td>{{attlist.term}}</td>
+                <td>{{attlist.year}}</td>
+                <td><a href="{%url 'attendance:attendance_list' attlist.id %}">Open</a></td>
+            </tr>
+            {%endfor%}
+            </tbody>
+        </table>
+        
+    </div>
+
+</html>

@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset = "UTF-8">
+        <title>Add /Edit Student</title>
+        <link rel="stylesheet" href="{% static 'students/style1.css' %}">
+    </head>
+
+    <body>
+        <div class="container">
+            <h3>{%if form.instance.pk%}Edit{%else%}Add{%endif%} Student</h3>
+
+            <form method="POST">
+                {%csrf_token%}
+                {{ form.as_p }}
+
+                <button type="submit">{%if form.instance.pk%}update{%else%}save{%endif%}</button>
+                <a href="{%url 'students:student_list' %}" class="cancel-btn">Cancel</a>
+            </form>
+        </div>
+    </body>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>delete class</title>
+    </head>
+    <body>
+        <form  method="post">
+            {%csrf_token%}
+            <p>Are you sure you want to delete class: <strong>{{student_class.name}}</strong>
+            <button type="submit">yes,delete</button>
+            </p>
+        </form>
+        <a href="{%url 'teachers:class_list'%}">Cancel</a>
+    </body>
+</html>

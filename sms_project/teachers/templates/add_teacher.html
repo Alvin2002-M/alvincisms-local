@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>St Irene Academy-Add a teacher</title>  
+    </head>
+    <body>
+        <div class="add-teacher">
+            <form  method="post">
+                <p>Fill the form below to add a teacher</p>
+                {%csrf_token%}
+                {{ form.as_p }}
+                <button type="submit">save</button>
+                <a href="{%url 'teachers:teachers_list'%}">cancel</a>
+            </form>
+        </div>
+    </body>
+    
+</html>

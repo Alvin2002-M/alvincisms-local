@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{settings.school_name}} exam_storage</title>
+    </head>
+    <body>
+        <h3>{{settings.school_name}}</h3>
+        <h2>{{class_teacher.class_assigned}}{{class_teacher.stream}}-Exams</h2>
+        <div class="filter-section">
+            <input type="text" name="exam" placeholder="name,term,year" value="{{search_query|default:''}}">
+            <button type="submit"><search></button>
+        </div>
+        <div class="table">
+            <h2>exams lists</h2>
+        
+            <form method="post">
+                <table border="1">
+                <thead>
+                   
+                    <tr>
+                         
+                        <th>Name</th>
+                        <th>Term</th>
+                        <th>Year</th>
+                        <th>Exams</th>
+                        <th></th>
+                    </tr>
+                   
+                </thead>
+                <tbody>
+                    {% for exam in exams %}
+                    <tr>
+                        <td>{{exam.name}}</td>
+                        <td>{{exam.term}}</td>
+                        <td>{{exam.year}}</td>
+                        <td><a href="{%url 'results:class_results' exam.id %}">open</a></td>
+                       
+                    {%empty%}
+                    <tr>
+                        <td colspan="4">NO exams yet</td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+            </form>
+            
+        </div>
+    </body>
+    
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>exam storage for the school</title>
+    </head>
+    <body>
+        <div class="school-info">
+            <a href="{% url 'accounts:admin_dashboard'%}">Back to admin</a>
+            <h2>{{settings.school_name}}</h2>
+            <P>EXAMS LISTS</P>
+        </div>
+        <div class="filter">
+            <a href="{%url  'results:add_exam' %}">add exam</a>
+            <input type="search" name="search" placeholder="">
+        </div>
+        
+        <div class="table">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>TERM</th>
+                        <th>YEAR</th>
+                        <th>RESULT</th>
+                        <th>DELETE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for exam in exams%}
+                    <tr>
+                        <td>{{exam.name}}</td>
+                        <td>{{exam.term}}</td>
+                        <td>{{exam.year}}</td>
+                        <td><a href="{%url 'results:view_results' exam.id%}">open</a></td>
+                        <td><a href="{%url 'results:delete_exam' exam.id%}">Delete</a></td>
+                    </tr>
+                    {%empty%}
+                    <tr>
+                        <td colspan="5">NO EXAMS YET! PLEASE ADD AN EXAM.</td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

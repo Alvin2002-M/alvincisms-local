@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{settings.school_name}} - class results</title>
+    </head>
+    <body>
+        <h2>{{settings.school_name}}</h2>
+        <div class="class-manipulation">
+            
+            
+        </div>
+        <div class="classes-table">
+            <table border="1">
+                <thead>
+                    
+                    <tr>
+                        <th>Name</th>
+                        <th>Exams</th>
+                    </tr>
+                    
+                </thead>
+                <tbody>
+                    {% for class in classes %}
+                    <tr>
+                        <td>{{class.name}}</td>
+                        <td>
+                            <a href="{%url 'results:exams_by_class' class.id %}">exams</a>
+                        </td>
+                    </tr>
+                    {%empty%}
+                    <tr>
+                        <td colspan="6">No classes yet</td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

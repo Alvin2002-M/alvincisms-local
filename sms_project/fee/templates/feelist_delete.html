@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Delete Fee List</title>
+    </head>
+    <body>
+        <form method="post">
+            {%csrf_token%}
+            <p>Are you sure you want to delete feelist of {{feelist.term}}-{{feelist.year}} and category: <strong>{{feelist.category}}</strong></p>
+            <button type="submit">Yes</button>
+            <a href="{% url 'fees:list_storage' fee_category.id %}">Cancel</a>
+        </form>
+        
+    </body>
+</html>

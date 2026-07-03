@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{settings.school_name}} - add education level </title>
+    </head>
+    <body>
+        {% if form.errors %}
+          <div>
+            {{form.errors}}
+          </div>
+        {% endif %}
+        <form method="post">
+            {%csrf_token%}
+
+            
+            
+            <h3>Name of the Education Level</h3>
+            {{form.name.label_tag}}
+            {{form.name}}
+            {{form.name.errors}}
+            <hr>
+            <h3>No of subjects</h3>
+            {{form.subject_no.label_tag}}
+            {{form.subject_no}}
+            {{form.subject_no.errors}}
+            <hr>
+            <h3>List of the subjects</h3>
+            {{form.subjects.label_tag}}
+            {{form.subjects}}
+            {{form.subjects.errors}}
+
+            
+            
+            <button type="submit">save</button>
+            <a href="{%url 'students:ed_list'%}">cancel</a>
+        </form>
+    </body>
+</html>

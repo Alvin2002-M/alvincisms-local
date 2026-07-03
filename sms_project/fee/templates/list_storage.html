@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang ='en'>
+    <head>
+        <meta charset="UTF-8">
+        <title>ST irene academy feelist storage</title>
+    </head>
+    <body>
+        <h1>ST ITENE ACADEMY</h1>
+        
+
+        <div class="filter-section">
+            <input type="text" name="search" placeholder="enter_date" value="{{search_query|default:''}}">
+            <button type="submit">search</button>
+            <a href="{%url 'fees:add_feelist' fee_category.id%}">Add Feelist</a><br>
+             
+        </div>
+        <div class="table">
+            <h2>FEELISTS : <strong>{{fee_category.name}} FEES</strong></h2>
+            <table border="1">
+                <thead>
+                    
+                    <tr>
+                        <th>Year</th>
+                        <th>Term</th>
+                        <th>Date</th>
+                        <th>Fee</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for feelist in fee_lists%}
+                    <tr>
+                        <td>{{feelist.year}}</td>
+                        <td>{{feelist.term}}</td>
+                        <td>{{feelist.date}}</td>
+                        <td><a href="{%url 'fees:fee_list' feelist.id%}">Open</a></td>
+                        <td><a href="{% url 'fees:delete_feelist' fee_category.id feelist.id%}">delete</a></td>
+                    </tr>
+                    {%empty%}
+                    <tr colspan="4">
+                        <td> No feelists yet</td>
+                    </tr>
+                </tbody>
+                {%endfor%}
+            </table>
+
+        </div>
+    </body>
+    
+    
+</html>

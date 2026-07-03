@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - add score boundary</title>
+    </head>
+    <body>
+        <div class="grade-info">
+            <h2>ST IRENE ACADEMY</h2>
+        </div>
+        <div class="add-grade">
+            <form method="post">
+                 {%csrf_token%}
+                 <h3>Grade name</h3>
+                 {{ form.grade.label_tag }}
+                 {{ form.grade }}
+                 <hr>
+                 <h3>Minimum Score for grade</h3>
+                 {{ form.min_score.label_tag }}
+                 {{ form.min_score }}
+                 <hr>
+                 <h3>Maximum score for the grade</h3>
+                 {{ form.max_score.label_tag}}
+                 {{ form.max_score }}
+                 <hr>
+                 <h3>Points for the grade</h3>
+                 {{ form.points.label_tag }}
+                 {{ form.points }}
+
+                 <button type="submit">add</button>
+
+            </form>
+            <a href="{%url 'grading:grade_boundary_list'%}"></a>
+           
+        </div>
+    </body>
+</html>

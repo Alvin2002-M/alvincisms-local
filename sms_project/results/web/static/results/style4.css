@@ -1,0 +1,59 @@
+table{
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+th{
+    color:black;
+    background-color: blue;
+}
+
+.header{
+    text-align: center;
+}
+
+h2{
+    text-align: center;
+    color: green;
+}
+
+
+
+
+.exam-info{
+    text-align: center;
+}
+
+.student-info{
+    color:chocolate;
+}
+
+.cls-info{
+    color:chocolate;
+}
+
+.hide-column{
+    display: none;
+}
+
+@media print{
+    .no-print,
+    .hide-scores,
+    .prnt-btn{
+        visibility: hidden !important;
+        display: none !important;
+        height: 0 !important;
+        width: 0 !important;
+        overflow: hidden !important;
+
+    }
+}
+
+.o-level{
+    color: green;
+}
+
+.mark-report{
+    color: red;
+}

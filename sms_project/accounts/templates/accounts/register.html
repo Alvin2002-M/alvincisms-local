@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title> ST IRENE ACADEMY - register here</title>
+        
+
+    </head>
+    
+    <body>
+        {% if form.non_field_errors %}
+           <div style="color: red;">
+            {{ form.non_field_errors }}
+          </div>
+        {% endif %}
+        {% if form.errors %}
+          <div style="color: red;">
+            <h4>Form Errors:</h4>
+            {{ form.errors }}
+          </div>
+        {% endif %}
+         {% if messages %}
+              {% for message in messages %}
+                <div>           
+                    {{message}}             
+                </div>
+              {% endfor %}
+         {% endif %}
+        <div class="header">
+            <h2>SAINT IRENE ACADEMY</h2>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <h2>ROLE</h2>
+            {{form.role.label_tag}}
+            {{form.role}}
+            <hr>
+            <div id="student-field">
+                <h2>ADMISSION NUMBER</h2>
+                {{form.admission_num}}
+            </div>
+            <hr>
+            <div id="staff-field">
+                <h2>STAFF NUMBER</h2>
+                {{form.staff_no}}
+            </div>
+            <hr>
+            <h2>PASSWORD</h2>
+            {{form.password1.label_tag}}
+            {{form.password1}}
+            <hr>
+            <h2>CONFIRM PASSWORD</h2>
+            {{form.password2.label_tag}}
+            {{form.password2}}
+
+
+            <button type="submit">Register</button>
+            <P>Already have an account: <a href="{%url 'accounts:home'%}">login here</a></P>
+        </form>
+
+        <script>
+            const role = document.getElementById("id_role");
+            const admission = document.getElementById("student-field");
+            const staff = document.getElementById("staff-field");
+
+            function toggleFields() {
+                if (role.value == "student") {
+                    admission.style.display = "block",admission.style.color = "red",admission.style.backgroundColor="black"
+                    admission.style.padding= "8px";
+                    staff.style.display = "none";
+                } else {
+                    admission.style.display = "none";
+                    staff.style.display = "block",staff.style.color ="blue",staff.style.backgroundColor="green",staff.style.padding = "8px";
+                }
+            }
+
+            role.addEventListener("change",toggleFields);
+            window.onload = toggleFields;
+        </script>
+    </body>

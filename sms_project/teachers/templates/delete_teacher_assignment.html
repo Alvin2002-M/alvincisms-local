@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>delete teacher assignment</title>
+    </head>
+    <body>
+        <form  method="post">
+            {%crsf_token%}
+            <p>Are you sure you want to delete <br>
+               the assignment above</p>
+            <button type="submit">yes</button>
+        </form>
+        <a href="{%url 'teachers_assignments'%}">Cancel</a>
+    </body>
+</html>

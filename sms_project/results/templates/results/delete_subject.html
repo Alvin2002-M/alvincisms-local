@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Delete Subject</title>
+    </head>
+    <body>
+        <h3>{{settings.school_name}}</h3>
+        <div class="delete-subject">
+            <form method="post">
+                {%csrf_token%}
+                <p>Are you sure you want to delete subject: <strong>{{subject.name}}</strong> of code: <strong>{{subject.code}}</strong>?</p>
+                <button type="submit">YES</button>
+                <a href="{%url 'results:subjects_list'%}">Back</a>
+            </form>
+        </div>
+    </body>
+    
+</html>

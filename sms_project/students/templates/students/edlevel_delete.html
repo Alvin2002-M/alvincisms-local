@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>confirm delete of the education level</title>
+    </head>
+    <body>
+        <h2>{{settings.school_name}}</h2>
+        <div class="del-edlevel">
+            <form method="post">
+                {%csrf_token%}
+                <p>Are you sure you want to delete the above education level?
+                    <button type="submit">yes,delete</button>
+                </p>
+                <a href="{%url 'students:ed_list'%}">cancel</a>
+            </form>
+        </div>
+    </body>
+</html>

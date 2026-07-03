@@ -1,0 +1,100 @@
+{% load custom_filters %}
+{% load static %}
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <title>Report card</title>
+        <link rel="stylesheet" href="{%static 'results/style4.css'%}">
+    </head>
+
+
+    <body>
+        <div class="header">
+            <h1>{{settings.school_name}}</h1>
+            <h2>Student Report Card</h2>
+            <button type="submit" class=" no-print prnt-btn" onclick="window.print()">print student report</button>
+        </div>
+        <div class=" no-print hide-scores">
+            {% if SHOW_NUMERIC_SCORES %}
+                <a href="?show_scores=0">Hide Scores (CBC Mode)</a>
+            {% else %}
+                <a href="?show_scores=1">Show Scores</a>
+            {% endif %}
+        </div>
+        <p class="student-info">{{student.first_name}} {{student.last_name}}-({{student.admission_num}})</p>
+        <p class="cls-info">{{student.student_class}}{{student.stream}}</p>
+        <p class="exam-info">{{exam.name}}-{{exam.term}},{{exam.year}}</p>
+
+        <div class="table">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th><strong>Subject</strong></th> 
+                        {% if SHOW_NUMERIC_SCORES %}
+                        {%for atype in assessmenttypes%}
+                        <th><strong>{{atype.name}}</strong></th>
+                        {% endfor %}
+                        <th><strong>Score</strong></th>
+                        {% endif %}
+                        <th><strong>Level</strong></th>
+                        <th><strong>Full meaning</strong></th>
+                        <th><strong>Teacher's Remarks</strong></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in report_data %}
+                    <tr>
+                        <td>{{row.subject}}</td>
+                        {% if SHOW_NUMERIC_SCORES %}
+                        {%for atype in assessmenttypes%}
+                        <td>{{row.scores|get_item:atype.name|default:""}}</td>
+                        {% endfor %}
+                        <td>{{row.score|floatformat:2}}</td>
+                         {% endif %}
+                        <td>{{row.level}}</td>
+                        <td>{{row.meaning}}</td>
+                        <td><p></p></td>
+                         
+                    </tr>
+                    {% endfor %}
+
+                    
+
+
+                </tbody>
+                <tfoot>
+                    <tr>{% if SHOW_NUMERIC_SCORES %}
+                        <td colspan= "assessmenttypes|length:+1" class="mark-report">Overall Average </td>
+                        
+                        <td class="o-level" >{{overall_average|floatformat:2}}</td>
+                        {% endif %}
+                        
+                    </tr>
+                    <tr>
+                        <td class="mark-report">Overall level </td>
+                        <td  class="o-level">{{overall_level}}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="teacher-comment">
+                    <p>Class teacher:____________________________________________________
+                       __________________________________________________________________              
+                    </p>
+                    <p>Signature:_______________________</p>
+        </div>
+
+        <div class="principal-comment">
+                    <p>Principal:_________________________________________________________
+                        __________________________________________________________________
+                    </p>
+                    <p>Signature:_________________________</p>
+        </div>
+
+        <div class="date">
+                    <p>Date:___________________</p>
+        </div>
+                
+    </body>
+

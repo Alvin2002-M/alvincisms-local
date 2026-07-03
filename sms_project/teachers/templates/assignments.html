@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE TEACHERS ASSIGNMENTS</title>
+    </head>
+    <body>
+        <div class="teacher-info">
+            <a href="{%url 'accounts:admin_dashboard'%}">Back to Admin</a>
+            <h1>ST IRENE ACADEMY</h1>
+            <a href="{%url 'teachers:add_teacher_assignment'%}">ADD</a>
+        </div>
+        <div class="teacher-table">
+            <h2>Teachers Assignments</h2>
+            <form action="" method="post">
+                {%csrf_token%}
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Teacher NO</th>
+                            <th colspan="4"></th>
+                        </tr>
+                        
+                    </thead>
+                    <tbody>
+                        {%for item in data%}                          
+                              <tr>
+                                <td>{{item.teacher.first_name}} {{item.teacher.last_name}}</td>
+                                <td>{{item.teacher.teacher_num}}</td>
+                                <th>Subject</th>
+                                <th>Class</th>
+                                <th>Stream</th>
+                                <th>Edit</th>
+                              </tr>
+                              {%for a in item.assignments %}
+                              <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td>{{a.subject.name}}</td>
+                                    <td>{{a.student_class}}</td>
+                                    <td>{{a.stream}}</td>
+                                    <td><a href="{%url 'teachers:edit_teacher_assignment' a.id%}">edit</a></td>
+                              </tr>
+                              {%endfor%}
+                        {%endfor%}
+                                                                           
+                    </tbody>
+                </table>
+            </form>
+        </div>
+    </body>
+</html>

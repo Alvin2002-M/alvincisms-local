@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>ST irine academy - education level list</title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <div>
+            <h2>{{settings.school_name}}</h2>
+            <a href="{%url 'students:add_edlevel'%}">ADD</a>
+            
+        </div>
+        <div class="edlevel-table">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>EDUCATION LEVEL</th>
+                        <th>SUBJECTS</th>
+                        <th colspan="3"></th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for level in ed_levels%}
+                    <tr>
+                        <td>{{level.name}}</td>
+                        <td>
+                          <ul style="margin: 0; padding-left: 20px;">
+                             {% for ls in level.level_subjects.all %}
+                               <li>{{ ls.subject.name }}</li>
+                             {% empty %}
+                               <li>No subjects assigned</li>
+                            {% endfor %}
+                          </ul>
+                        </td>
+                        <td colspan="3"></td>
+                        <td><a href="{%url 'students:edit_edlevel' level.id%}">edit</a></td>
+                        <td><a href="{%url 'students:delete_edlevel' level.id%}">del</a></td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,133 @@
+table{
+    background-color: aliceblue;
+    border-collapse: separate;
+    
+    
+
+}
+
+
+
+th{
+    background-color: blue;
+    color: white;
+    border: 1px solid black;
+    text-align: left;
+    padding: 8px;
+}
+
+tbody tr:hover td{
+    
+    border: 1px solid blue;
+}
+
+td{
+    background-color: aliceblue;
+    padding: 2px;
+    text-align: left;
+}
+
+tbody tr:hover{
+    background-color: white;
+}
+
+.container{
+    position: relative;
+    width: 100%;
+}
+
+.btn{
+    position: absolute;
+    top: 30;
+    right: 0;
+    z-index: 10;
+    display: flexbox;
+    gap: 10px;
+}
+
+body{
+    background-color: lightskyblue;
+}
+
+.topbar{
+    text-align: center;
+}
+
+h1{
+    color: brown;
+}
+h2{
+    color: brown;
+}
+
+.search-input{
+    transition: 0.3s;
+
+}
+
+.search-input:hover{
+    border: 2px solid greenyellow;
+}
+
+.select-stream{
+    transition: 0.3s;
+}
+
+.select-stream{
+    transition: 0.3s;
+}
+
+.select-class{
+    transition: 0.3s;
+}
+.select-stream:hover{
+    border:2px solid brown;
+}
+
+.select-class:hover{
+    border:2px solid red;
+
+}
+
+.edit-btn{
+    background-color: green;
+    color: white;
+    padding: 8px;
+    border-radius: 2mm;
+    text-decoration: none;
+    
+}
+.delete-btn{
+    background-color: red;
+    color: white;
+    padding: 8px;
+    border-radius:2mm ;
+    text-decoration: none;
+}
+
+@media print{
+    .print-btn,
+    .edit-btn,
+    .delete-btn,
+    .promote-btn,
+    .upload,
+    .filter-section,
+    select,
+    input,
+    textarea,
+    button,
+    .no-print,
+    .column-control,
+    .add-btn,
+    head,
+    h2{
+        visibility: hidden !important;
+        display: none !important;
+        height: 0 !important;
+        width: 0 !important;
+        overflow: hidden !important;
+
+    }
+
+    
+}

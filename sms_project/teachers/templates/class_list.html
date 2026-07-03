@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - class list</title>
+    </head>
+    <body>
+        <h2>ST IRENE ACADEMY</h2>
+        <div class="class-manipulation">
+            <a href="{%url 'accounts:admin_dashboard'%}">Back to Admin</a><br>
+            <a href="{%url 'teachers:add_class'%}">Add class</a>
+            
+            
+        </div>
+        <div class="classes-table">
+            <table border="1">
+                <thead>
+                    
+                    <tr>
+                        <th>Name</th>
+                        <th>EDUCATION LEVEL</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                    
+                </thead>
+                <tbody>
+                    {% for class in classes %}
+                    <tr>
+                        <td>{{class.name}}</td>
+                        <td>{{class.education_level}}</td>
+                        <td>{% for cs in class.class_subjects.all%}
+                                {{ cs.subject.name }}{% if not forloop.last %}, {% endif %}
+                            {%endfor%}   
+                        </td>
+                        <td>
+                            <a href="{%url 'teachers:edit_class' class.id %}">edit</a>
+                        </td>
+                        <td>
+                            <a href="{%url 'teachers:delete_class' class.id %}">delete</a>
+                        </td>
+                    </tr>
+                    {%empty%}
+                    <tr>
+                        <td colspan="6">No classes yet</td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

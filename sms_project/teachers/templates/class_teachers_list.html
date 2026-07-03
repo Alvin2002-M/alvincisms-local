@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - Class teachers list</title>
+    </head>
+    <body>
+        <div class="class-teacher-info">
+            <a href="{%url 'accounts:admin_dashboard'%}">Back to Admin</a>
+            <h2>ST IRENE ACADEMY</h2>
+            <a href="{%url 'teachers:add_class_teacher'%}">ADD TEACHER</a>
+        </div>
+        <div class="class-teacher-table">
+            <h1>CLASS TEACHERS LIST</h1>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>CLASS TEACHER NO</th>
+                        <th>PHONE NO</th>
+                        <th>CLASS</th>
+                        <th>ATTENDANCE</th>
+                        <th>EDIT</th>
+                        <th>DELETE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for ct in class_teachers %}
+                    <tr>
+                        <td>{{ct.teacher.first_name}} {{ct.teacher.last_name}}</td>
+                        <td>{{ct.class_teacher_num}}</td>
+                        <td>{{ct.phone}}</td>
+                        <td>{{ct.class_assigned}}{{ct.stream}}</td>
+                        <td><a href="{%url 'attendance:class_admin_att_storage' ct.id%}">open</a></td>
+                        <td><a href="{%url 'teachers:edit_class_teacher' ct.id%}">Edit</a></td>
+                        <td><a href="{%url 'teachers:delete_class_teacher' ct.id%}">Delete</a></td>
+                    </tr>
+
+                    {%empty%}
+                    <tr>
+                        <td colspan="6">NO CLASS TEACHERS YETS</td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+
+        </div>
+    </body>
+</html>

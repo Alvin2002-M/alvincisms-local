@@ -1,0 +1,22 @@
+body{
+    background-color: chocolate;
+    text-align: center;
+}
+
+table{
+    background-color: white;
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th{
+    background-color: chartreuse;
+    color: white;
+    text-align: center;
+}
+
+tbody tr:hover td{
+    background-color: aqua;
+    border: 2px solid blue;
+}

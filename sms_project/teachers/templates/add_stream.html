@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>St Irene Academy-Add a stream</title>  
+    </head>
+    <body>
+        <div class="add-stream">
+            <form  method="post">
+                <p>Fill the form below to add a stream</p>
+                {%csrf_token%}
+                <h3>Name of the Stream</h3>
+                {{ form.name.label_tag}}
+                {{ form.name}}
+                <hr>
+                <h3>Class it belongs</h3>
+                {{ form.student_class.label_tag }}
+                {{ form.student_class }}
+                <hr>
+
+                
+                <button type="submit">ADD</button>
+                <a href="{%url 'teachers:stream_list'%}">cancel</a>
+            </form>
+        </div>
+    </body>
+    
+</html>

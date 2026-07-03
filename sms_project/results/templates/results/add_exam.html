@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset ="UTF-8">
+        <title>add exam</title>
+    </head>
+
+    <body>
+        
+
+
+        </div>
+        
+        <div class="header">
+            <h2>{{settings.school_name}}</h2>
+            <h2>ADD EXAM</h2>
+
+        </div>
+
+        <div class="container">
+
+            <form method="POST">
+                {% csrf_token %}
+                <h3>Exam Name</h3>
+                {{form.name.label_tag}}
+                {{form.name}}
+                <hr>
+                <h3>Exam Term</h3>
+                {{form.term.label_tag}}
+                {{form.term}}
+                <hr>
+                <h3>Exam Year</h3>
+                {{form.year.label_tag}}
+                {{form.year}}
+
+
+
+                <button type="submit" class="save-exam">save exam</button>
+                <a href="{% url 'results:exam_storage'%}">back</a>
+
+            </form>
+        </div>
+        
+
+    </body>
+</html>

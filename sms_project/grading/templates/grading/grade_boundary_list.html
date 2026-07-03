@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - grade boundary list</title>
+    </head>
+    <body>
+        <div class="level-info">
+            <h2>ST IRENE ACADEMY</h2>
+            <a href="{%url 'grading:add_grade_boundary'%}">Add grade</a><br>
+            <a href="{%url 'grading:result_settings'%}">Back</a>
+        </div>
+        <div class="container-levels">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>GRADE</th>
+                        <th>MINIMUM SCORE</th>
+                        <th>MAXIMUM SCORE</th>
+                        <th>POINTS</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for gb in grade_boundaries%}
+                    <tr>
+                        <td>{{gb.grade}}</td>
+                        <td>{{gb.min_score}}</td>
+                        <td>{{gb.max_score}}</td>
+                        <td>{{gb.points}}</td>
+                        <td><a href="{% url 'grading:edit_grade' gb.id %}">edit</a></td>
+                        <td><a href="{%url 'grading:delete_grade' gb.id%}">delete</a></td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

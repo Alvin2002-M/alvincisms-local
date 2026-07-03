@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>{{settings.school_name}} - education level list</title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <div>
+            <h2>{{settings.school_name}}</h2>            
+        </div>
+        <div class="edlevel-table">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>CLASSES</th>
+                
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for level in ed_levels%}
+                    <tr>
+                        <td>{{level.name}}</td>
+                        <td><a href="{%url 'results:class_list_exams' level.id%}">CLASS RESULTS</a></td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

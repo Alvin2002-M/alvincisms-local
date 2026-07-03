@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{settings.school_name}} - Edit a subject</title>
+    </head>
+    <body>
+        <div class="subject-info">
+            <h1>{{settings.school_name}}</h1>
+            <p>Update the form below to edit subject: <strong>{{subject.name}}</strong> of code: <strong>{{subject.code}}</strong>.</p>
+
+        </div>
+        <div class="edit-subject">
+            <form method="post">
+                {%csrf_token%}
+                <h3><strong>Subject Name</strong></h3>
+                {{form.name.label_tag}}
+                {{form.name}}
+                <hr>
+                <h3><strong>Subject Code</strong></h3>
+                {{form.code.label_tag}}
+                {{form.code}}
+                <p>ARE SURE YOU WANT TO EDIT THIS Subject? <button type="submit">YES,EDIT</button></p>
+            </form>
+            <a href="{%url 'results:subjects_list'%}">Back</a>
+
+        </div>
+    </body>
+    
+</html>

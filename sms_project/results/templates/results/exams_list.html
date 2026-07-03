@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{settings.school_name}} - Exams Lists</title>
+    </head>
+    <body>
+        <a href="{%url 'grading:result_settings'%}">Back TO SETTINGS</a>
+        <div class="add-exam">
+            <a href="{%url 'results:add_exam'%}">ADD EXAM</a>
+        </div>
+        <h2>{{settings.school_name}}</h2>
+        <div class="exam-table">
+            <h3>EXAMS LIST</h3>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>TERM</th>
+                        <th>YEAR</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for exam in exams%}
+                    <tr>
+                        <td>{{exam.name}}</td>
+                        <td>{{exam.term}}</td>
+                        <td>{{exam.year}}</td>
+                        <td></td>
+                        <td><a href="{%url 'results:delete_exam' exam.id%}">delete exam</a></td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+        
+    </body>
+   
+</html>

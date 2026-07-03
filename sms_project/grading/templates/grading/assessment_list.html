@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - asssessments list</title>
+    </head>
+    <body>
+        <div class="assessment-info">
+            <h2>ST IRENE ACADEMY</h2>
+            <a href="{%url 'grading:add_assessment'%}">Add Assessment</a><br>
+            <a href="{%url 'grading:result_settings'%}">Back</a>
+        </div>
+        <div class="container-assessments">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>WEIGHT</th>
+                        <th>ORDER</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for a in assessments%}
+                    <tr>
+                        <td>{{a.name}}</td>
+                        <td>{{a.weight}}</td>
+                        <td>{{a.order}}</td>
+                        <td><a href="{%url 'grading:edit_assessment' a.id%}">edit</a></td>
+                        <td><a href="{%url 'grading:delete_assessment' a.id%}">Delete</a></td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

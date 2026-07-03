@@ -1,0 +1,108 @@
+{% load custom_filters %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Students results</title>
+        <link rel="stylesheet" href="{% static 'results/style3.css' %}">
+    </head>
+
+    <body><div class="messages">
+            {% if messages %}
+               {% for message in messages %}
+                    {{ message }}
+               {% endfor %}
+            {% endif %}
+           </div>
+        
+        <div class="no-print topbar">
+            <h1>{{settings.school_name}}</h1>
+            <p>TEACHERS_NAME: {{teacher.first_name}} {{teacher.last_name}}</p>
+            <P>TEACHERS NO  : {{teacher.staff_no}}</P>
+            </h2>
+            <button type="submit" onclick="window.print()" class="prnt-btn">print student results</button>
+        </div>
+
+        <div class="container">
+            <div class="no-print filter-section">
+                <form method="get" action="">
+                    <label for="assignment">Assignment</label>
+                    <select name="assignment" id="assignment" class="selected-class" onchange="this.form.submit()">
+                        <option value="">--ALL ASSIGNMENTS--</option>
+                        {% for a in assignments %}
+                        <option value="{{a.id}}" {% if selected_assignment and selected_assignment.id == a.id %}selected{% endif %}>{{a}}</option>
+                        {% endfor %}
+                    </select>
+
+
+
+                    <input type="search" name="search" class="search-input" placeholder="enter name or admission_num" value="{{search_query|default:''}}" >
+                    <button type="submit" class="search-btn">search</button>
+
+                        
+            
+                </form>
+            
+            </div>
+
+            <form method="POST">
+                {%csrf_token%}
+
+                <div class="save-results">
+                    <button type="submit" >Save All</button>
+                    <p><strong>subject:{{selected_assignment.subject}}</strong></p>
+                </div>
+                
+                <h1>Students results for {{selected_assignment.student_class}}{{selected_assignment.stream}}</h1>
+                <h3>{{exam.name}} - {{exam.year}}-{{exam.term}}</h3>
+                
+                <table border="1">
+                    <thead>
+
+                        
+                         <tr>                            
+                            <th>Student</th>
+                            <th>Admission_number</th>
+                            <th>Class</th>
+                            <th>Stream</th>
+                            <th colspan="assessmenttypes|length">{{selected_assignment.subject}} </th>
+                         </tr>
+                         <tr>
+                            <th colspan="4"></th>
+                            {% for atype in assessmenttypes %}
+                            <th>{{atype.name}}</th>
+                            {% endfor %}
+                         </tr>
+                         
+                    </thead>
+                    <tbody>                       
+                        {% for student in students%}
+                            <tr>
+                                 <td>
+                                 <strong>{{student.first_name}} {{student.last_name}}</strong></td>
+                                 <td>{{student.admission_num}}</td>
+                                 <td>{{student.student_class}}</td>
+                                 <td>{{student.stream}}</td>                        
+                                {%for atype in assessmenttypes %}
+                                {% with sid=student.id|stringformat:"s"  aid=atype.id|stringformat:"s" %}
+                                    {% with key="score_"|add:sid|add:"_"|add:aid %}
+                                     <td>
+                                        
+                                        <input type="number" 
+                                        name="{{key}}"
+                                        value="{{result_lookup|get_item:key|default_if_none:''}}"
+                                        step="0.01"
+                                        oninput="updateTotals(this)">
+                                     </td>
+                                    {% endwith %}
+                                {% endwith %}
+                                {% endfor %}                                
+                            </tr>                            
+                        {% endfor %}
+                    </tbody>
+                </table>                
+            </form>    
+        </div>        
+    </body>
+</html>

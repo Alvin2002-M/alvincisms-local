@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - edit level boundary</title>
+    </head>
+    <body>
+        <div class="level-edit">
+            <h2>ST IRENE ACADEMY</h2>
+        </div>
+        <div class="edit-level">
+            <p>Update  the form below to edit level: <strong>{{level.level}}</strong> of minimum score: <strong>{{level.min_score}}</strong></p>
+            <form method="post">
+                 {%csrf_token%}
+                 <h3>Level name</h3>
+                 {{ form.level.label_tag }}
+                 {{ form.level }}
+                 <hr>
+                 <h3>Level full name</h3>
+                 {{ form.meaning.label_tag }}
+                 {{ form.meaning }}
+                 <hr>
+                 <h3>Minimum Score for level</h3>
+                 {{ form.min_score.label_tag }}
+                 {{ form.min_score }}
+                 <hr>
+                 <h3>Maximum Score for level</h3>
+                 {{ form.max_score.label_tag }}
+                 {{ form.max_score }}
+                 <hr>
+                 <h3>Points for the level</h3>
+                 {{ form.points.label_tag }}
+                 {{ form.points }}
+
+                 <button type="submit">add</button>
+
+            </form>
+            <a href="{%url 'grading:level_boundary_list'%}"></a>
+           
+        </div>
+    </body>
+</html>

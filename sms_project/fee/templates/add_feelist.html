@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Add feelist </title>
+    </head>
+    <body>
+        <div class="add-feelist">
+            <form method="post">
+                {%csrf_token%}
+                {{ form.as_p }}
+
+                <button type="submit">save</button>
+               
+            </form>
+             <a href="{%url 'fees:list_storage' fee_category.id%}">Back</a>
+        </div>
+    </body>
+</html>

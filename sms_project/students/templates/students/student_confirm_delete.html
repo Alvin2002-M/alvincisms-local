@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "utf-8">
+        <title>Delete Student</title>
+    </head>
+
+    <body>
+        <div class="container">
+            <h2>Delete the student</h2>
+            
+            
+            <div class="card">
+                <form method="post">
+                {% csrf_token %}
+                <p>Are you sure you want to delete{{student.first_name}}{{student.last_name}}?</p>
+
+                <button type="submit" class="danger-btn">Yes, Delete</button>
+                <a href="{%url 'students:student_list'%}" class="cancel-btn">cancel</a>
+                </form>
+                
+
+            
+
+            
+            </div>
+
+        
+        </div>
+    
+    </body>

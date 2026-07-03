@@ -1,0 +1,25 @@
+form{
+    transition: 0.3s;
+
+}
+
+form:hover{
+    border: 2px solid blue;
+
+}
+
+button{
+    background-color: green;
+    padding: 8px;
+    color: white;
+    border-radius: 2mm;
+
+}
+
+.cancel-btn{
+    background-color: red;
+    color: white;
+    padding: 8px;
+    border-radius: 2mm;
+    text-decoration: none;
+}

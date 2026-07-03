@@ -1,0 +1,59 @@
+ <!DOCTYPE html>
+ <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            {{student.first_name}} {{student.last_name}} results
+        </title>
+    </head>
+    <body>
+        <div class="school">
+            <h3>{{settings.school_name}}</h3>
+        </div>
+        <p>NAME: {{student.first_name}} {{student.last_name}}</p>
+        <p>REGISTRATION NUMBER: {{student.admission_num}}</p>
+        <p>GRADE: {{student.student_class}} {{student.stream}}</p>
+
+        {% for exam in exams %}
+        <table border="1">
+            <thead>
+                <tr>
+                    <th colspan="{{assessmenttypes|length|add:4}}">{{exam.exam.name}}-{{exam.exam.term}}-{{exam.exam.year}}</th>
+                </tr>
+                <tr> 
+                    <th>Subject</th>
+                    {% for atype in assessmenttypes %}
+                    <th>{{atype.name}}</th>
+                    {%endfor%}
+                    <th>Total</th>
+                    <th>Average</th>
+                    <th>Level</th>
+                </tr>
+                <tbody>
+                    {% for subject,assessmenttypes in exam.subjects.items %}
+                    <tr>
+                        
+                        <td>{{subject}}</td>
+                        {% for atype in assessmenttypes %}
+                        <td>
+                            {{atype.score}}
+                        </td>
+                        
+                        {%endfor%}
+                        <td class="total"></td>
+                        <td class="average"></td>
+                        <td class="level"></td>
+                    </tr>
+                    {%endfor%}
+
+                    
+                </tbody>
+            </thead>
+
+        </table>
+        {%endfor%}
+
+    </body>
+ </html>
+        
+        

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{settings.school_name}} - subjects list</title>
+    </head>
+    <body>
+
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">
+             {{ message }}
+          </div>
+        {% endfor %}
+        <div class="subjects-info">
+            <h2>{{settings.school_name}}</h2>
+            <a href="{%url 'results:add_subject'%}">Add Subject</a><br>
+            <a href="{%url 'grading:result_settings'%}">Back</a>
+        </div>
+        <div class="container-assessments">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>CODE</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for s in subjects%}
+                    <tr>
+                        <td>{{s.name}}</td>
+                        <td>{{s.code}}</td>
+                        <td><a href="{%url 'results:edit_subject' s.id%}">edit</a></td>
+                        <td><a href="{%url 'results:delete_subject' s.id%}">delete</a></td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - academic settings</title>
+    </head>
+    <body>
+        <div class="academic-info">
+            <h2>ST IRENE ACADEMY</h2>
+            <a href="{%url 'grading:settings'%}">Back to settings</a><br>
+            <a href="{%url 'grading:academic_settings'%}">edit/add academic settings</a>
+        </div>
+        <div class="container-academic">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>CURRICULUM</th><br>
+                        <th>SCHOOL TYPE</th><br>
+                        <th>SCHOOL NAME</th><br>
+                        <th> SCORE CALCULATION TYPE</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td>{{settings.curriculum_type}}</td>
+                        <td>{{settings.school_type}}</td>
+                        <td>{{settings.school_name}}</td>
+                        <td>{{settings.calculation_method}}</td>
+                        <td></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

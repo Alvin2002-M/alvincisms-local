@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{settings.school_name}} - Add a subject</title>
+    </head>
+    <body>
+        <div class="subject-info">
+            <h1>{{settings.school_name}}</h1>
+
+        </div>
+        <div class="add-subject">
+            <form method="post">
+                {%csrf_token%}
+                <h3><strong>Subject Name</strong></h3>
+                {{form.name.label_tag}}
+                {{form.name}}
+                <hr>
+                <h3><strong>Subject Code</strong></h3>
+                {{form.code.label_tag}}
+                {{form.code}}
+                <p>ARE SURE YOU WANT TO ADD THIS Subject? <button type="submit">YES,ADD</button></p>
+            </form>
+            <a href="{%url 'results:subjects_list'%}">Back</a>
+
+        </div>
+    </body>
+    
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Delete grade</title>
+    </head>
+    <body>
+        <h3>ST IRENE ACADEMY</h3>
+        <div class="delete-grade">
+            <form method="post">
+                {%csrf_token%}
+                <p>Are you sure you want to delete grade: {{grade.grade}} of min score: {{grade.min_score}}?</p>
+                <button type="submit">YES</button>
+                <a href="{%url 'grading:grade_boundary_list'%}">Back</a>
+            </form>
+        </div>
+    </body>
+    
+</html>

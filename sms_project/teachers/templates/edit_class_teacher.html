@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - Edit class teacher</title>
+    </head>
+    <body>
+        <div class="edit-class-teacher">
+            <h2>ST IRENE ACADEMY</h2>
+            
+        </div>
+        <div class="edit-form">
+            <form method="post">
+                {%csrf_token%}
+                {{form.as_p}}
+                <p>Are you sure you want to edit class teacher: <br><strong>{{class_teacher.teacher.first_name}} {{class_teacher.teacher.last_name}}</strong></p>
+                <button type="submit">Save</button>
+                <a href="{%url 'teachers:class_teachers_list'%}">Cancel</a>
+
+            
+            </form>
+        </div>
+    </body>
+</html>

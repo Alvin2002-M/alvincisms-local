@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>delete exam</title>
+    </head>
+    <body>
+        <div class="del-exam">
+            <h3>{{settings.school_name}}</h3>
+        </div>
+        <form method="post">
+            {%csrf_token%}
+            <p>Are you sure you want to delete this exam. <button type="submit">yes</button></p>
+            <a href="{%url 'results:exams_list'%}">back</a>
+
+        </form>
+    </body>
+</html>

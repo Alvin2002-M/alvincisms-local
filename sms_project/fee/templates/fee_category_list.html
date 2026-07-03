@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Fee categories </title>
+    </head>
+    <body>
+        <a href="{%url 'grading:fee_settings'%}">Back</a>
+        <h2>{{settings.school_name}}</h2>
+        <a href="{%url 'fees:add_fee_category'%}">add category</a>
+        <div class="fee-category-table">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Fee Category</th>
+                    </tr>
+                    
+                </thead>
+                <tbody>
+                    {%for fc in fee_categories%}
+                    <tr>
+                        <td>{{fc.name}}</td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+
+            </table>
+        
+        </div>
+    </body>
+</html>

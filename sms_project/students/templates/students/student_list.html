@@ -1,0 +1,184 @@
+{% load static %}
+<! DOCTYPE html>
+<html lang = "en">
+    <head>
+        < meta charset="utf - 8">
+        <title>Student List</title>
+        <link rel="stylesheet" href="{% static 'students/style.css' %}">
+       
+    <head>
+        <body>
+            <div class = "topbar">
+                <a href="{%url 'accounts:admin_dashboard'%}">Back to Admin</a>
+                <h1>{{settings.school_name}}</h1>
+                <h2>Student Management</h2>
+
+                <div class="upload">
+                    <form method ="POST" enctype="multipart/form-data" action="{% url 'students:student_upload' %}">
+                        {%csrf_token%}
+                        <label for="file">Choose a csv or excel file</label>
+                        <input type="file" name="file" id="file" required>
+                        <button type="submit" class="upload_btn">Upload Students</button>
+                    </form>
+                </div>
+
+            
+            </div>
+
+            {% if messages %}
+             {% for message in messages %}
+              <div>{{ message }}</div>
+             {% endfor %}
+            {% endif %}
+
+            <div class="container">
+
+                <div class="no-print filter-section">
+                    <h3>{% if selected_class %}
+                        Student List - {{selected_class}}
+                        {% elif selected_stream %}
+                        Student List - {{selected_stream}}
+                        {% elif search_query %}
+                        Search results for; <strong>{{search_query}}</strong>
+                        {% else %}
+                        All Students
+                        {% endif %}
+                    </h3>
+
+                    <form  method="get" action="{%url 'students:student_list'%}">
+                        <label for="class">class:</label>
+                        <select name="class" id="class" onchange="this.form.submit()" class="select-class">
+                            <option value="">--ALL CLASSES--</option>
+                            {% for cls in classes %}
+                            <option value="{{cls.id}}" {% if selected_class == cls %}selected{% endif %}>{{cls}}</option>
+                            {% endfor %}
+                        </select>
+
+
+
+                        <label for="stream">stream:</label>
+                        <select name="stream" id="stream" onchange="this.form.submit()" class="select-stream">
+                            <option value="">--ALL STREAMS--</option>
+                            {% for st in streams %}
+                            <option value="{{st}}" {% if selected_stream == st %}selected{% endif %}>{{st}}</option>
+                            {% endfor %}
+                        </select>
+
+                        <label for="status">status</label>
+                        <select name="status" id="status" onchange="this.form.submit()">
+                            <option value="">--ALL STUDENTS--</option>
+                            <option value="active"{%if selected_status == active %}selected{% endif %}>active</option>
+                            <option value="inactive"{%if selected_status == inactive %}selected{% endif %}>inactive</option>
+
+                        </select>
+
+                        <input type="text" name="search" class="search-input" placeholder="name or admission_num" value="{{search_query|default:''}}">
+                        <button type="submit" class="search_btn">search</button>
+
+                    </form>
+                    </div>
+
+                    <div class="no-print column-control">
+                        <label><input type="checkbox" class="toggle-column" data-col="parent_phone" checked>parent phone</label>
+                        <label><input type="checkbox" class="toggele-column" data-col="actions" checked>action</label>
+                        <label><input type="checkbox" class="toggle-column" data-col="reactivate" checked>reactivate</label>
+                        <label><input type="checkbox" class="toggle-column" data-col="date_of_birth" checked>dob</label>
+                        <label><input type="checkbox" class="toggle-column" data-col="status" checked>status</label>
+                        <button class=" print-btn" onclick="window.print()" class="no-print">Print student list</button>
+                    
+                    </div>
+             
+
+                    
+                    
+
+                    <table border="1">
+                        <thead>
+                            <tr>
+                                <th>NAME</th>
+                                <th>ADMISSION NO</th>
+                                <th>AGE</th>
+                                <th>CLASS</th>
+                                <th>SCHOOL LEVEL</th>
+                                <th class=" parent-phone">PARENT PHONE</th>
+                                <th class=" dob">DATE OF BIRTH</th>
+                                <th class=" status">STATUS</th>
+                                <th class=" action">ACTIONS</th>
+                                <th class=" react">REACTIVATE</th>
+                            </tr>
+                        </thead>
+                        {% for student in students%}
+
+                        <tbody>
+                            <tr>
+                                <td>{{student.first_name}} {{student.last_name}}</td>
+                                <td>{{student.admission_num}}</td>
+                                <td>{{student.age}}</td>
+                                <td>{{student.student_class}} {{student.stream}}</td>
+                                <td>{{student.ed_level}}</td>
+                                <td class="parent-phone">{{student.parent_phone}}</td>
+                                <td class="dob">{{student.date_of_birth}}</td>
+                                <td class="status">
+                                
+                                
+                                    
+                                    {% if student.active %}
+                                    <span style="color:green;">Active</span>
+                                    {%else%}
+                                    <span style="color:red;">Inactive</span>
+                                    {%endif%}
+
+                                </td>
+                                <td class="action">
+                                    {{
+                                        <a href="{% url 'students:student_edit' student.id %}" class="edit-btn">Edit</a>
+                                        <a href="{%url 'students:student_delete' student.id%}" class="delete-btn">Delete</a>
+
+                                        
+                                    }}
+                                </td>
+                                <td class="react">{{
+
+                                    <form  method = "POST" action="{%url 'students:student_activate' student.id%}">
+                                            {%csrf_token%}
+                                            <button type="submit" class="success-btn">Activate</button>
+                                    </form>}}
+
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan = "6">No student yet</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <div
+                     class="btn">
+                        <a href="{%url 'students:student_add'%}" class=" add-btn">ADD STUDENT</a>
+                        
+                        <form  method = "POST"action="{%url 'students:student_promote'%}" >
+                            {%csrf_token%}
+                            <button type="submit" class=" promote-btn">promote all students</button>
+                        
+                        </form>
+                    </div>
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function() {
+                           document.querySelectorAll(".toggle-column").forEach(cb => {
+                             cb.addEventListener("change", () => {
+                               const colClass = cb.dataset.col;
+                               const display = cb.checked ? "" : "none";
+                               document.querySelectorAll("." + colClass).forEach(cell => {
+                                 cell.style.display = display;
+                               });
+                             });
+                           });
+                        });
+                    </script>
+                    
+            </div>
+        </body>
+
+

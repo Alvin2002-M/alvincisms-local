@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Student dashboard</title>
+    </head>
+    <body>
+        <p>Welcome to your space {{student.first_name}} {{student.last_name}}</p>
+        <p>Navigate to see your results, attendance history ,subjects ,fee balance and so much more </p>
+
+        <div class="student-dashboard">
+            <a href="{%url 'results:student_results'%}">Results</a><br>
+            <a href="{%url 'attendance:student_attendance'%}">Attendance</a><br>
+            <a href="{%url 'fees:student_fee'%}  ">Fees</a>
+        </div>
+    </body>
+</html>

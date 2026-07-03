@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{student.first_name}} {{student.last_name}} Fee History</title>
+    </head>
+    <body>
+        <div class="student-info">
+            <p>{{student.first_name}} {{student.last_name}}</p>
+            <p>{{student.admission_num}}</p>
+            <p>{{student.student_class}}{{student.stream}}</p>
+        </div>
+        <div class="table">
+            <h2>Fee History</h2>
+            <table border="1">
+                
+                <thead>
+                    <tr>
+                        <th>Feelist</th>
+                        <th>Fee Amount</th>
+                        <th>Fee Paid</th>
+                        <th>Fee Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fee in fees %}
+                    <tr>
+                        <td>{{fee.fee_list.term}} {{fee.fee_list.year}}</td>
+                        <td>{{fee.fee_amount}}</td>
+                        <td>{{fee.fee_paid}}</td>
+                        <td>{{fee.balance}}</td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+               
+        </div>
+    </body>
+</html>

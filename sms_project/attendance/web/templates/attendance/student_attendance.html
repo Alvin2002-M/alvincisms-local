@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang ="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+        {{student.first_name}} {{student.last_name}} Attendance
+        </title>
+    </head>
+    <body>
+        <div class="student-info">
+            <p> NAME:{{student.first_name}} {{student.last_name}}</p>
+            <p>ADMISSION NUMBER:{{student.admission_num}}</p>
+            <p>CLASS:{{student.student_class}} {{student.stream}}</p>
+        </div>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Attlist</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for att in student_attendance %}
+                <tr>
+                    <td>{{att.attlist.date}}</td>
+                    <td>{{att.attlist.name}}</td>
+                    <td>{{att.status.name}}</td>     
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3"> no attendance yet</td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </body>
+</html>

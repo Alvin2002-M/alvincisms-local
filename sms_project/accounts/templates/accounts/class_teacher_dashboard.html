@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY-class teacher dashboard</title>
+    </head>
+    <body>
+        <h1>ST IRENE ACADEMY</h1>
+        <div class="class-teacher-dashboard">
+            <p>Welcome to your dashboard class teacher: <br><strong>{{class_teacher.teacher.first_name}} {{class_teacher.teacher.last_name}}</strong></p>
+        </div>
+        <div class="cards">
+            <a href="{%url 'attendance:class_att_storage'%}">CLASS ATTENDANCE</a><br>
+            <a href="{%url 'results:class_exam_storage'%}">CLASS RESULTS</a>
+        </div>
+    </body>
+    
+</html>

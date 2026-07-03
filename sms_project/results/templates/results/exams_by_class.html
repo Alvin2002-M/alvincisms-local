@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>exams for {{exam_class.name}}</title>
+    </head>
+    <body>
+        <div class="school-info">
+            <h2>{{settings.school_name}}</h2>
+        </div>
+        <div>
+            <h3>EXAMS LIST - {{exam_class.name}}</h3>
+            <table class="exams" border="1">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>TERM</th>
+                        <th>YEAR</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for exam in exams %}
+                    <tr>
+                        <td>{{exam.name}}</td>
+                        <td>{{exam.term}}</td>
+                        <td>{{exam.year}}</td>
+                        <td><a href="{%url 'results:results_by_class' exam_class.id exam.id%}">results</a></td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

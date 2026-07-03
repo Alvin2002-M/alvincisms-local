@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - Admin dashboard</title>
+    </head>
+    <body>
+        <div class="reminders">
+            <div class="sync-reminder">
+
+            </div>
+
+            {% if license_status == "GRACE" %}
+               <div class="alert alart-warning">
+                   Subscription Expired!
+                   System in grace period.
+                   Hurry and renew for perfect experience.
+               </div>
+            {% endif %}
+
+            {% if license_status == "EXPIRED" %}
+               <div class="alert alert-danger">
+                   Subscription has expired.
+                   System in read-only mode.
+                   Hurry and renew for perfect experience.
+               </div>
+            {% endif %}
+        </div>
+        <div class="admin-dashboard">
+            <h1>ST IRENE ACADEMY</h1>
+
+        </div>
+        <h3>SETTINGS INFORMATION</h3>
+        <div class="dashboard-settings">
+            <a href="{%url 'grading:settings'%}">SCHOOL SETTINGS</a>
+
+        </div>
+
+        <hr>
+
+        <h3>CLASSES AND STREAMS FOR THE SCHOOL</h3>
+        <div class="classes-card">
+            <a href="{%url 'students:ed_list'%}">EDUCATION LEVELS</a><br>
+            <a href="{%url 'teachers:class_list'%}">CLASSES</a><br>
+            <a href="{%url 'teachers:stream_list'%}">STREAMS</a>
+        </div>
+
+        <hr>
+        
+        <h3>STUDENTS AND TEACHERS INFORMATION</h3>
+        <div class="dashboard-cards">
+            <a href="{%url 'students:student_list'%}">STUDENTS</a><br>
+            <a href="{%url 'teachers:teachers_list'%}">TEACHERS</a><br>          
+            <a href="{%url 'teachers:teachers_assignments'%}">TEACHERS ASSIGNMENTS</a><br>
+            <a href="{%url 'teachers:class_teachers_list'%}">CLASS TEACHERS</a>
+           
+        </div>
+
+        <hr>
+
+        <h3>STUDENTS RESULTS</h3>
+        <div class="results-card">
+            <a href="{%url 'results:school_results'%}">SCHOOL RESULTS</a>
+        </div>
+
+        <hr>
+
+        <h3>STUDENTS FEES</h3>
+        <div class="fees-card">
+            <a href="{%url 'fees:fee_category_list'%}">SCHOOL FEES</a>
+        </div>
+    </body>
+    
+</html>
