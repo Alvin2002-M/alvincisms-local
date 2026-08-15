@@ -1,7 +1,21 @@
+from grading.models import SchoolConfig
 from django.db.utils import DateTimeField,DateField,TimeField
 
+def create_headers():
+    school = SchoolConfig.objects.first()
 
+    token = school.api_token
+    school_id = school.id
 
+    headers = {
+        "Content-Type":"application/json",
+        "school_id":school_id,
+        "Authorization":f"Token {token}"
+    }
+
+    return headers
+
+    
 def build_payload(instance,exclude = None):
 
     excluded = exclude or []

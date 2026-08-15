@@ -8,6 +8,7 @@ from accounts.models import CustomUser
 from django.contrib import messages
 from django.urls import reverse
 from grading.models import AcademicSetting
+from fee.services import fee_reminder
 
 
 
@@ -200,6 +201,14 @@ def delete_fee_category(request,fee_category_id):
           fee_category.delete()
           return redirect('fees:list_storage',fee_category_id=fee_category.id)
      return render(request, 'delete_fee_category.html',{'fee_category':fee_category})
+
+def send_fee_balance_reminder(request):
+
+     students = Student.objects.all()
+
+     for student in students:
+          message = fee_reminder(student)
+          phone = student.parent_phone
 
 
 

@@ -1,8 +1,8 @@
 from django.db.models.signals import post_save,post_delete
 from django.dispatch import receiver
 from .sync_utils import queue_sync
-from .models import SyncQueue
-from .payload_builder import build_payload
+from sync.models import SyncQueue
+from sync.services import build_payload
 
 @receiver(post_save)
 def generic_post_save(sender,instance,created,**kwargs):

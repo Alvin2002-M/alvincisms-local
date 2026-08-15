@@ -25,7 +25,9 @@ SECRET_KEY = 'django-insecure-@mtwg914dji6xr@yjx-e#fe$pdcja%$(cmz8*^%e6+e3akj1&a
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "alvincisms.local"
+]
 
 
 # Application definition

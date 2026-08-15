@@ -1,12 +1,22 @@
 from django.db import models
 from core.models import BaseModel
+import secrets
 
 
-#class School(models.Model):
-   # name = models.CharField(max_length=200)
+class SchoolConfig(BaseModel):
+   name = models.CharField(max_length=200)
+   api_token = models.CharField(max_length =100,unique=True)
+   cloud_url = models.CharField(max_length=100,)
+   phone = models.CharField(max_length=50,unique=True)
+   email = models.CharField(max_length=50,unique=True)
 
-    #def __str__(self):
-       # return {self.name}
+   def save_api_key(self,*args,**kwargs):
+       if not self.api_token:
+           self.api_token = secrets.token_urlsafe(50)
+       super().save(self,**kwargs)
+
+   def __str__(self):
+       return {self.name}
 
 
 

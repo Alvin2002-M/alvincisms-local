@@ -7,10 +7,17 @@ class SyncQueue(BaseModel):
         ("UPDATE", "UPDATE"),
         ("DELETE", "DELETE"),
     )
+    SYNCED = "SYNCED"
+    RUNNING = "RUNNING"
+    FAILED = "FAILED"
+    PENDING = "PENDING"
 
-    STATUS_CHOICES = (("SYNCED","SYNCED"),
-                      ("FAILED","FAILED"),
-                      ("PENDING","PENDING"),)
+    STATUS_CHOICES = (("SYNCED","Synced"),
+                      ("FAILED","Failed"),
+                      ("PENDING","Pending"),
+                      )
+
+    
 
     app_label = models.CharField(max_length=100,null=True)
     model_name = models.CharField(max_length=100)
@@ -30,6 +37,15 @@ class SyncQueue(BaseModel):
         return f"{self.action} {self.model_name} {self.object_id}"
     
 class SyncLog(BaseModel):
+
+    SUCCESS = "SUCCESS"
+    CONNECTED = "CONNECTED"
+    RUNNING = "RUNNING"
+
+    LOG_CHOICES = (("RUNNING","Running"),
+                   ("CONNECTED","Connected"),
+                   ("SUCCESS","Success"))
+    
     started_at = models.DateTimeField(auto_now_add=True)
     finished_at = models.DateTimeField(null=True,blank=True)
     message = models.TextField(blank=True,null=True)
