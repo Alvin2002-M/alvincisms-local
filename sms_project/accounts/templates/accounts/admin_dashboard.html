@@ -1,17 +1,28 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="UTF-8">
         <title>ST IRENE ACADEMY - Admin dashboard</title>
+        <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
     </head>
     <body>
-        <div class="reminders">
-            <div class="sync-reminder">
+         <div class="admin-dashboard">
+            <h1>ST IRENE ACADEMY</h1>
 
+        </div>
+        {%if messages%}
+            <div>
+                {%for message in messages%}
+                    {{message}}
+                {%endfor%}
             </div>
+        {%endif%}
+        <div class="system-utils-info">
+            <div class="license">
 
             {% if license_status == "GRACE" %}
-               <div class="alert alart-warning">
+               <div class="alert alert-warning">
                    Subscription Expired!
                    System in grace period.
                    Hurry and renew for perfect experience.
@@ -25,11 +36,43 @@
                    Hurry and renew for perfect experience.
                </div>
             {% endif %}
-        </div>
-        <div class="admin-dashboard">
-            <h1>ST IRENE ACADEMY</h1>
+            </div>
+            <div class="data-sync">
+                <p><strong>Data sync info</strong></p>
+                <p>Last synced :{{log.finished_at}}</p>
+                <p>status :{{log.status}}</p>
+                <p>pending :{{pending}}</p>
+                <p>success :{{log.synced_count}}</p>
+                <p>Failed :{{log.failed_count}}</p>
+                <p>{{log.message}}</p>
+                <a class="sync-button" href="{%url 'accounts:trigger_sync_view'%}">sync data</a>
+            </div>
+            <hr>
+            <div class="message-sync">
+                <p><strong>Message sender info</strong></p>
+                <p>status :{{sms_log.status}}</p>
+                <p>last sent at:{{sms_log.finished_at}}</p>
+                <p>success :{{sms_log.synced_count}}</p>
+                <p>Failed :{{sms_log.failed_count}}</p>
+                <p>{{sms_log.message}}</p>
+            </div>
+            <hr>
+            <div class="delivery-message">
+                <p><strong>Message delivery info</strong></p>
+                <p>status : {{delivery.status}}</p>
+                <p>last check status :{{delivery.check_status}}</p>
+                <p>Last checked :{{delivery.last_checked}}</p>
+                <p>Last successful checked :{{delivery.last_verified}}</p>
+                <p>message(s) delivered :{{delivery.delivered_count}}</p>
+                <p>message(s) not delivered :{{delivery.not_delivered_count}}</p>
+                <p>message(s) failed :{{delivery.failed_count}}</p>
+                <p>{{delivery.message}}</p>
+            </div>
+            <hr>
 
         </div>
+        
+       
         <h3>SETTINGS INFORMATION</h3>
         <div class="dashboard-settings">
             <a href="{%url 'grading:settings'%}">SCHOOL SETTINGS</a>
@@ -45,6 +88,8 @@
             <a href="{%url 'teachers:stream_list'%}">STREAMS</a>
         </div>
 
+        <hr>
+        <div class="message-app"><a href="{%url 'message:list_for_messaging'%}">sms app</a></div>
         <hr>
         
         <h3>STUDENTS AND TEACHERS INFORMATION</h3>

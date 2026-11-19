@@ -3,21 +3,6 @@ from core.models import BaseModel
 import secrets
 
 
-class SchoolConfig(BaseModel):
-   name = models.CharField(max_length=200)
-   api_token = models.CharField(max_length =100,unique=True)
-   cloud_url = models.CharField(max_length=100,)
-   phone = models.CharField(max_length=50,unique=True)
-   email = models.CharField(max_length=50,unique=True)
-
-   def save_api_key(self,*args,**kwargs):
-       if not self.api_token:
-           self.api_token = secrets.token_urlsafe(50)
-       super().save(self,**kwargs)
-
-   def __str__(self):
-       return {self.name}
-
 
 
 class AcademicSetting(BaseModel):
@@ -70,6 +55,27 @@ class AcademicSetting(BaseModel):
         choices=CALCULATION_METHODS,
         default='weighted'
     )
+
+    school_motto = models.CharField(max_length = 1000,null=True,blank=True)
+    school_vision = models.CharField(max_length = 1000,null=True,blank=True)
+
+
+    expected_levels = models.PositiveBigIntegerField(null=True,blank=True)
+    expected_subjects = models.PositiveIntegerField(null=True,blank=True)
+    expected_classes  = models.PositiveIntegerField(null=True,blank=True)
+    expected_streams = models.PositiveIntegerField(null=True,blank=True)
+
+    phone = models.CharField(max_length=50,unique=True,blank=True,null=True)
+
+    email = models.CharField(max_length=50,unique=True,blank=True,null=True)
+
+    api_token = models.CharField(max_length =100,unique=True,blank=True,null=True)
+
+    def save_api_key(self,*args,**kwargs):
+           if not self.api_token:
+               self.api_token = secrets.token_urlsafe(50)
+           super().save(self,**kwargs)
+    
 
     #rank_mode = models.CharField(
         #max_length=20,

@@ -1,10 +1,11 @@
 from django.shortcuts import render,redirect,get_object_or_404
-from results.models import AssessmentResults,Subject,Exam,AssessmentType
+from results.models import AssessmentResults,Subject,Exam,Assessment
 from grading.models import AcademicSetting,GradeBoundary,LevelBoundary
-from students.models import Student
+from students.models import Student,EducationLevel
 from grading.forms import AcademicSettingsForm,LevelBoundaryForm,GradeBoundaryForm,AddAssessmentForm
 from collections import Counter
 from django.contrib import messages
+from teachers.models import Stream,Class
 
 
 
@@ -17,7 +18,78 @@ def academic_settings(request):
         form = AcademicSettingsForm(request.POST, instance=settings)
 
         if form.is_valid():
-            form.save()
+            form.save(commit=False)
+
+            subject_count = form.cleaned_data["expected_subjects"]
+            stream_count = form.cleaned_data["expected_streams"]
+            level_count = form.cleaned_data["expected_levels"]
+            class_count = form.cleaned_data["expected_classes"]
+
+            #create subjects
+
+            subjects = {}
+            subject_names = request.POST.getlist("subjects")
+            for index,subject_name in enumerate(subject_names,start=1):
+                code = request.POST.get(f"subject_{index}_code")
+
+                subject = Subject.objects.create(
+                    name = subject_name,
+                    code = code
+                )
+
+                subjects[index] = subject
+
+            #create levels
+
+            levels = {}
+            level_names = request.POST.getlist("levels")
+
+            for index,level_name in enumerate(level_names,start=1):
+
+                level = EducationLevel.objects.create(name=level_name)   
+
+                selected = request.POST.getlist(f"level_{index}_subject")
+
+                level.subjects.set(subjects[key]
+                                   for key in selected)
+                levels[index] = level
+
+            #create classes
+
+            classes ={}
+            class_names = request.POST.get("classes")
+
+            for class_index,class_name in enumerate(class_names,start=1):
+
+                level_index = request.POST.get(f"class_{index}_level")
+
+                level = levels.get(int(level_index))
+
+                next = request.POST.get(f"next_class_{index}")
+
+                class_obj = Class.objects.create(name = class_name,
+                                                 education_level = level,
+                                                 next_class = next)
+
+                classes[class_index] = class_obj
+
+            for class_index,class_obj in classes.items():
+
+                for stream_index in range(1,stream_count+1):
+                    stream_name = request.POST.get(f"stream_{stream_index}")
+                    if not stream_name:
+                        continue
+
+                    Stream.objects.create(
+                        name = stream_name,
+                        student_class = class_obj
+                    )
+
+
+
+
+            messages.success(request,"The school settings was successfuly done")
+
             return redirect("grading:academic_settings_list")
 
     else:
@@ -92,11 +164,11 @@ def add_assessment(request):
     return render(request, 'grading/add_assessment.html',{'form':form})
 
 def assessment_list(request):
-    assessments = AssessmentType.objects.all()
+    assessments = Assessment.objects.all()
     return render(request, 'grading/assessment_list.html',{'assessments':assessments})
 
 def delete_assessment(request,assessment_id):
-    assessment = get_object_or_404(AssessmentType,id = assessment_id)
+    assessment = get_object_or_404(Assessment,id = assessment_id)
     if request.method == "POST":
         assessment.delete()
         messages.info(request,"assessment deleted susccessfully")
@@ -105,7 +177,7 @@ def delete_assessment(request,assessment_id):
     return render(request,"grading/delete_assessment.html")
 
 def edit_assessment(request,assessment_id):
-    assessment = get_object_or_404(AssessmentType,id=assessment_id)
+    assessment = get_object_or_404(Assessment,id=assessment_id)
     if request.method == "POST":
         form = AddAssessmentForm(request.post,instance=assessment)
         if form.is_valid():

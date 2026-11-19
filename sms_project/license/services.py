@@ -1,6 +1,5 @@
 from .models import License
 from datetime import date,timedelta
-from grading.models import SchoolConfig
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 

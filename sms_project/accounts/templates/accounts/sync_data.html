@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>ST IRENE ACADEMY - Teachers dashboard</title>        
+    </head>
+
+    <body>
+        <div c>
+            <p>ST IRENE ACADEMY</p>
+        </div>
+        {% if messages %}
+        <div>
+            {%for message in messages%}
+                {{message}}
+            {%endfor%}
+        </div>
+        {%endif%}
+    </body>
+    
+</html>

@@ -1,23 +1,175 @@
+{%load static%}
 <!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="UTF-8">
         <title>ST IRENE ACADEMY - Add a student</title>
+        <link rel="stylesheet" href="{%static 'students/css/style_stadd.css'%}">
     </head>
     <body>
         <div class="add-info">
             <h1>ST IRENE ACADEMY</h1>
+            <h1
+              style=" background: linear-gradient(50deg, green, #fff, green);
+                      background-size: 200% auto;
+                      color: transparent;
+                      background-clip: text;
+                      -webkit-background-clip: text;
+                      animation: shimmer 2s linear infinite;">Add Student</h1>
+            <style>
+                    @keyframes shimmer {
+                   to {
+                      background-position: 200% center;
+                      }
+                    }
+            </style>
 
         </div>
         <div class="add-student">
             <form method="post">
                 {%csrf_token%}
-                {{ form.as_p }}
+            <div class="form-group">
+                {{form.name.label_tag}}
+                {{form.name}}
+                {{form.name.errors}}
+
+            </div>
+            <div class="form-group">
+                 {{form.admission_num.label_tag}}
+                {{form.admission_num}}
+                {{form.admission_num.errors}}
+            </div>
+            <div class="form-group">
+                {{form.gender.label_tag}}
+                {{form.gender}}
+                {{form.gender.errors}}
+
+            </div>
+            <div class="form-group">
+                 
+                {{form.age.label_tag}}
+                {{form.age}}
+                {{form.age.errors}}
+
+            </div>
+            <div class="form-group">
+                {{form.admission_date.label_tag}}
+                {{form.admission_date}}
+                {{form.admission_date.errors}}
+
+            </div>
+            <div class="form-group">
+                
+                {{form.student_class.label_tag}}
+                {{form.student_class}}
+                {{form.student_class.errors}}
+
+            
+            </div>
+            <div class="form-group">
+                
+                {{form.stream.label_tag}}
+                {{form.stream}}
+                {{form.stream.errors}}
+            </div>
+            <div class="form-group">
+                {{form.parent_phone.label_tag}}
+                {{form.parent_phone}}
+                {{form.parent_phone.errors}}
+            </div>
+            <div class="form-group">
+                {{form.parent_name.label_tag}}
+                {{form.parent_name}}
+                {{form.parent_name.errors}}
+            </div>
+            <div class="form-group">
+                
+                {{form.parent_relationship.label_tag}}
+                {{form.parent_relationship}}
+                {{form.parent_relationship.errors}}
+
+            </div>
+            <div class="form-group">
+                {{form.date_of_birth.label_tag}}
+                {{form.date_of_birth}}
+                {{form.date_of_birth.errors}}
+
+            </div>
+            <div class="form-group">
+                {{form.medical_notes.label_tag}}
+                {{form.medical_notes}}
+                {{form.mediical_notes.errors}}
+
+            </div>
+            <div class="form-group">
+                {{form.special_needs.label_tag}}
+                {{form.special_needs}}
+                {{form.special_needs.errors}}
+
+            </div>
+            <div class="form-group">
+                {{form.home_area.label_tag}}
+                {{form.home_area}}
+                {{form.home_area.errors}}
+
+            </div>
+            <div class="form-group">
+                {{form.alternative_phone.label_tag}}
+                {{form.alternative_phone}}
+                {{form.alternative_phone.errors}}
+            </div>
+            
+                
+
+
                 <p>ARE SURE YOU WANT TO ADD THIS STUDENT? <button type="submit">YES,ADD</button></p>
             </form>
             <a href="{%url 'students:student_list'%}">Back</a>
 
         </div>
     </body>
+
+    <script>
+            document.addEventListener("DOMContentLoaded", function () {
+
+            const form = document.querySelector(".add-student form");
+
+            const inputs = Array.from(
+                 form.querySelectorAll("input:not([type='hidden']), select, textarea")
+            ).filter(input => !input.disabled && input.type !== "submit");
+
+            inputs.forEach((input, index) => {
+
+            input.addEventListener("keydown", function(event) {
+
+                 if (event.key === "Enter") {
+
+                      event.preventDefault();
+
+                      if (event.shiftKey) {
+
+                       // Previous input
+                      if (index > 0) {
+                           inputs[index - 1].focus();
+                      }
+
+                     } else {
+
+                      // Next input
+                    if (index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+
+                }
+
+            }
+
+        });
+
+    });
+
+});
+           
+    </script>
     
 </html>

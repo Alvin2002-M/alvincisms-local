@@ -5,7 +5,7 @@ app_name = 'results'
 
 urlpatterns = [path('enter-results/<uuid:exam_id>/', views.teacher_enter_scores, name = 'enter_result'),
                path('add-exam/',views.add_exam, name ="add_exam"),
-               path('generate-report/<uuid:student_id>/<int:exam_id>/',views.generate_report,name="report_card"),
+               path('generate-report/<uuid:student_id>/<uuid:exam_id>/',views.generate_report,name="report_card"),
                path('student_results/', views.student_results, name = 'student_results'),
                path('exam_storage/',views.exam_storage,name='exam_storage'),
                path('delete_exam/<uuid:exam_id>/',views.delete_exam,name='delete_exam'),
@@ -24,5 +24,12 @@ urlpatterns = [path('enter-results/<uuid:exam_id>/', views.teacher_enter_scores,
                path('results_by_class/<uuid:class_id>/<uuid:exam_id>/',views.results_by_class,name='results_by_class'),
                path('school_results/',views.school_results,name='school_results'),
                path('class_list_exams/<uuid:edlevel_id>/',views.class_list_exams,name='class_list_exams'),
-               path('education_level_exams/',views.edlist_exams,name='edlist_exams')]
+               path('education_level_exams/',views.edlist_exams,name='edlist_exams'),
+               path('results/create_assessment/',views.create_assessment,name = "create_assessment"),
+               path('results/edit_assessment/<uuid:assessment_id>/',views.edit_assessment,name="edit_assessment"),
+               path('results/delete_assessment/<uuid:assessment_id>/',views.delete_assessment,name="delete_assessment"),
+               path('results/assessment_list/',views.assessment_list,name="assessment_list"),
+               path('results/edit_task/<uuid:task_id>/',views.edit_task,name='edit_task'),
+               path('results/delete_task/<uuid:task_id>/',views.delete_task,name='delete_task'),
+               path('results/teacher_assessment_results/<uuid:assessment_id>/',views.teacher_assessment_results,name="teacher_assessment_results"),]
  

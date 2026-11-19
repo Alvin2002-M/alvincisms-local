@@ -1,0 +1,107 @@
+<table border="1">
+
+    <thead>
+
+        <tr>
+
+            <th>NAME</th>
+            <th>ADMISSION NO</th>
+            <th>GENDER</th>
+            <th>AGE</th>
+            <th>CLASS</th>
+            <th>SCHOOL LEVEL</th>
+            <th class=" parent-phone">PARENT PHONE</th>
+            <th>ALT PHONE</th>
+            <th>PARENT RELATIONSHIP</th>
+            <th>MEDICAL ISSUE</th>
+            <th>SPECIAL NEEDS</th>
+            <th class=" dob">DATE OF BIRTH</th>
+            <th>DATE OF ADMISSION</th>
+            <th class=" status">STATUS</th>
+            <th class=" action">ACTIONS</th>
+            {%if selected_status == "inactive"%}
+             <th class=" react">REACTIVATE</th>
+             {%endif%}                    
+        </tr>
+    </thead>
+        {% for student in page_obj%}
+
+    <tbody>
+        <tr>
+            <td>{{student.name}}</td>
+            <td>{{student.admission_num}}</td>
+            <td>{{student.gender}}</td>
+            <td>{{student.age}}</td>
+            <td>{{student.student_class}} {{student.stream.name}}</td>
+            <td>{{student.ed_level}}</td>
+            <td class="parent-phone">{{student.parent_phone}}</td>
+            <td>{{student.alternative_phone}}</td>
+            <td>{{student.parent_relationship}}</td>
+            <td>{{student.medical_notes}}</td>
+            <td>{{student.special_needs}}</td>
+            <td class="dob">{{student.date_of_birth}}</td>
+            <td>{{student.admission_date}}</td>
+            <td class="status">
+                                
+                                
+                                    
+                {% if student.active %}
+                   <span style="color:green;">Active</span>
+                {%else%}
+                   <span style="color:red;">Inactive</span>
+                {%endif%}
+
+            </td>
+            <td class="action">
+                    
+                        <a href="{% url 'students:student_edit' student.id %}" class="edit-btn">Update</a>
+                        <a href="{%url 'students:student_delete' student.id%}" class="delete-btn">Delete</a>
+                                   
+                    
+            </td>
+            {%if selected_status == "inactive"%}
+            <td class="react">
+                <a href="{%url 'students:student_activate' student.id%}"><span style="color: white;
+                                                                                padding: 8px;
+                                                                                border: 2px solid transparent;
+                                                                                background-color: green;">Activate</span></a>
+
+            </td>
+            {%endif%}
+        </tr>
+            {% empty %}
+        <tr>
+            <td colspan = "6">No student yet</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="paginator">
+
+    {% if page_obj.has_previous %}
+    <button hx-get="?page={{ page_obj.previous_page_number}}"
+            hx-target = "#student-list"
+            hx-swap = "innerHTML"
+            
+            style="background-color: red;
+                   color: white;">
+            Previous
+
+    </button>
+    {% endif %}
+
+    <span>page {{page_obj.number}} of {{page_obj.paginator.num_pages}}</span>
+
+    {% if page_obj.has_next %} 
+    <button hx-get="?page={{page_obj.next_page_number}}"
+            hx-target = "#student-list"
+            hx-swap = "innerHTML"
+             style="background-color: green;
+                    color: white;">
+                    next
+    </button>
+    {%endif%}
+</div>
+
+

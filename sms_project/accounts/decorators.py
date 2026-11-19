@@ -1,7 +1,7 @@
 from django.core.exceptions import PermissionDenied
 from .models import CustomUser
 from django.http import HttpResponseForbidden
-from lock.services import license_status
+from license.services import license_status
 
 def role_required(role):
     def decorator(view_func):

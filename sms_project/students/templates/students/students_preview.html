@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>students import preview</title>
+    </head>
+    <body>
+
+        <div class="preview-info">
+            <p>Total records uploaded : {{total}}</p>
+            <p>New students records : {{new_count}}</p>
+            <p>Records of students existing : {{existing_count}}</p>
+            <p>Records with errors : {{error_count}}</p>
+        </div>
+        
+        <h2>preview of your uploaded file</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>NO</th>
+                    <th>NAME</th>
+                    <th>Admission No</th>
+                    <th>Class</th>
+                    <th>Stream</th>
+                    <th>Age</th>
+                    <th>Admission date</th>
+                    <th>Date of Birth</th>
+                    <th>Parent contact</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in preview %}
+                <tr>
+                    <td>{{student.row_number}}</td>
+                    <td>{{student.name}}</td>
+                    <td>{{student.admission_num}}</td>
+                    <td>{{student.student_class}}</td>
+                    <td>{{student.stream}}</td>
+                    <td>{{student.age}}</td>
+                    <td>{{student.admission_date}}</td>
+                    <td>{{student.date_of_birth}}</td>
+                    <td>{{student.parent_phone}}</td>
+                </tr>
+                {%empty%}
+                <tr>
+                    <td colspan="8">No students uploadede yet</td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+        <form method = "POST" action="{%url 'students:students_import'%}">
+            {% csrf_token %}
+
+            <button type="submit"
+             style="background-color: green;
+                   color: white;
+                   border-radius: 2mm;
+                   border-color: green;
+                   padding: 8px;">continue & import students</button>
+        </form>
+    </body> 
+</html>

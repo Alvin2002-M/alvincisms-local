@@ -1,0 +1,43 @@
+.add-student{
+
+    border: 2px solid black;
+    border-radius: 2mm;
+    padding: 8px;
+    height: 400px;
+    width: 50%;
+    margin: 0 auto;
+    margin-top: 70px;
+    text-align: center;
+    align-items: baseline;
+    background-color: black;
+    color: #f2f2f2;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    
+
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    font-weight: bold;
+    color: green;
+    background-color: aqua;
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

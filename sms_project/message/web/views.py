@@ -1,18 +1,21 @@
-from django.shortcuts import render
-from .models import OutGoingSms,SmsLogs,LogDelivery,SmsAccount
+from django.shortcuts import render,redirect,get_object_or_404
+from ..models import OutGoingSms,SmsLogs,LogDelivery,SmsAccount
 import requests
-from sync.services import create_headers
+from sync.utils import create_headers
 from django.utils import timezone
 from requests.exceptions import(Timeout,ConnectionError,RequestException,HTTPError)
-from django import settings
+from django.conf import settings
 from rest_framework.decorators import api_view
 from rest_framework import status
+from teachers.models import Class,Stream
+from students.models import Student
+from django.contrib import messages
 
 
-class PushMessage():
+class PushMessage:
     
 
-    def __init__(self,endpoint=settings.CLOUD_URL,source="alvincisms.local"):
+    def __init__(self,endpoint=f"{settings.CLOUD_URL}/message/cloud-message-receiver/",source=settings.SOURCE):
         self.endpoint = endpoint
         self.source = source
 
@@ -67,7 +70,7 @@ class PushMessage():
             })
 
         try:
-           response = requests.post(self.endpoint,json=batch,headers=headers,timeout=45)
+           response = requests.post(self.endpoint,json=batch,source={"source":self.source},headers=headers,timeout=45)
            response.raise_for_status()
            info=response.json()
           
@@ -155,7 +158,7 @@ class PushMessage():
 
 
 class DeliveryMessage():
-   def __init__(self,endpoint=settings.CLOUD_URL,source="alvincisms.local"):
+   def __init__(self,endpoint=f"{settings.CLOUD_URL}/message/cloud-message-delivery-get/",source="alvincisms.local"):
        self.endpoint = endpoint
        self.source = source
 
@@ -166,15 +169,19 @@ class DeliveryMessage():
        log.not_delivered_count = not_delivered_count
        log.failed_count = failed
        log.last_checked = timezone.now()
+
+       if status == LogDelivery.SUCCESS:
+            log.last_verified = timezone.now()
        log.total = total
        log.save(update_fields = [
             "status",
             "message",
             "delivered_count",
-            "not_delivered_count",
+            "not_delivered_count",  
             "failed_count",
             "last_checked",
-            "total"
+            "total",
+            "last_verified"
        ])
 
    def get_delivery(self,request):
@@ -188,7 +195,9 @@ class DeliveryMessage():
        infos = []
 
        try:
-           response = requests.get(self.endpoint,headers=headers,timeout=45) 
+           last_check = log.last_verified
+           response = requests.get(self.endpoint,headers=headers,params={"source":self.source,
+                                                                         "since":str(last_check)},timeout=45) 
 
            response.raise_for_status()
 
@@ -205,6 +214,7 @@ class DeliveryMessage():
                  sms = OutGoingSms.objects.get(message_id = info.get("message_id"))
               except OutGoingSms.DoesNotExist:
                                missing += 1
+                               continue
 
               sms.delivery_status = info.get("status")
               sms.status = OutGoingSms.SENT
@@ -223,7 +233,14 @@ class DeliveryMessage():
                   message += (f"\n{missing} message(s) do not exist due to bad message_id\n"
                               "hence no delivery report")
 
-           self.mark_logs(log,LogDelivery.PARTIAL if missing > 0  else LogDelivery.SUCCESS,
+           if missing > 0 and not_delivered == 0 and  delivered == 0:
+                status = LogDelivery.FAILED
+           elif missing > 0:
+                status = LogDelivery.PARTIAL
+           else:
+                status = LogDelivery.SUCCESS
+
+           self.mark_logs(log,status,
                           message,                    
                           delivered_count=delivered,
                           not_delivered_count=not_delivered,
@@ -271,6 +288,151 @@ class DeliveryMessage():
                "message":"unexpected error occurred",
                "error":str(e)
            }
+
+
+
+
+def create_class_messages(request,class_id):
+    student_class = get_object_or_404(Class,id=class_id)
+    students = Student.objects.filter(student_class = student_class).distinct()
+    created = 0
+    missing = 0
+
+    if request.method == "POST":
+
+        message_text = request.POST.get("message")
+
+        for student in students:
+            phone = student.parent_phone
+          
+            if not phone:
+                missing += 1
+                continue
+
+
+            OutGoingSms.objects.create(
+                phone = phone,
+                message = message_text
+            )
+
+            created += 1
+
+            message_info = (f"{created} messages were successfully "
+                            f"made out of the {students.count()} intended.")
+
+            if missing > 0:
+                     message_info += (f" {missing} students were missing parent contacts. "
+                                       f"Please update their contacts")
+
+            messages.success(request,message_info)
+                        
+    context = {"student_class":student_class,
+               "missing":missing,
+               "created":created}    
+   
+    return render(request,"messages/create_class_messages.html",context)
+
+
+def create_stream_messages(request,stream_id):
+     stream = get_object_or_404(Stream,id=stream_id)
+     students = Student.objects.filter(stream=stream).distinct()
+
+     created = 0
+     missing = 0
+
+     if request.method == "POST":
+          message_text =request.POST.get("message")
+
+          for student in students:
+               phone = student.parent_phone
+
+               if not phone:
+                    missing += 1
+                    continue
+
+               OutGoingSms.objects.create(
+                    phone = phone,
+                    message = message_text
+               )
+
+               created += 1
+
+               message_info = (f"{created} messages were successfully "
+                               f"made out of the {students.count()} intended.")
+
+               if missing > 0:
+                    message_info += (f" {missing} students were missing parent contacts. "
+                                     f"Please update their contacts")
+               messages.success(request,message_info)
+
+     context = {"stream":stream,
+                "created":created,
+                "missing":missing}
+        
+                    
+     return render(request,"messages/create_stream_messages.html",context) 
+
+
+def create_multiple_messages(request):
+
+     classes = Class.objects.all()
+     streams = Stream.objects.all()
+
+
+     if request.method == "GET":
+          students = Student.objects.all()
+
+     if request.method == "POST":
+          selected = request.POST.getlist("students")
+          students = Student.objects.filter(id__in = selected)
+          message_text = request.POST.get("message")
+
+          created = 0
+          missing = 0
+
+          for student in students:
+               phone = student.parent_phone
+
+               if not phone:
+                    missing += 1
+                    continue
+               OutGoingSms.objects.create(
+                    phone = phone,
+                    message = message_text
+               )
+
+               created += 1
+
+               message_info = (f"{created} messages were successfully "
+                               f"made out of the {students.count()} intended."
+                               )
+
+               if missing > 0:
+                    message_info += (f" {missing} students are missing parent contacts."
+                                     f"Please update there information")
+
+               messages.success(request,message_info)
+
+     context = {
+                "classes":classes,
+                "streams":streams,
+                "students":students
+           }
+
+     return render(request,"messages/multiple_students_message.html",context)
+
+
+def list_for_messaging(request):
+     classes = Class.objects.all()
+     streams = Stream.objects.all()
+
+     context = {"classes":classes,
+                "streams":streams}
+
+     return render(request,"messages/list_for_messaging.html",context)
+          
+     
+
                
 
 

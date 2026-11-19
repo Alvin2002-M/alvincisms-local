@@ -39,11 +39,13 @@ class SyncQueue(BaseModel):
 class SyncLog(BaseModel):
 
     SUCCESS = "SUCCESS"
-    CONNECTED = "CONNECTED"
+    PARTIAL = 'PARTIAL'
     RUNNING = "RUNNING"
+    FAILED = "FAILED"
 
     LOG_CHOICES = (("RUNNING","Running"),
-                   ("CONNECTED","Connected"),
+                   ("PARTIAL","Partial"),
+                   ("FAILED","Failed"),
                    ("SUCCESS","Success"))
     
     started_at = models.DateTimeField(auto_now_add=True)

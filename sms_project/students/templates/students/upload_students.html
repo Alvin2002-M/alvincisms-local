@@ -1,0 +1,29 @@
+{%load static%}
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Import students</title>
+    
+    </head>
+    <body>
+        <h1>Import students</h1>
+        <p>Please import csv or an excel file containing student information </p>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+              {%csrf_token%}
+
+              <input type="file"
+                     name = "file"
+                     accept=".csv,.xls,.xlsx"
+                     required>
+
+              <button type="submit">Upload</button>
+        </form>
+        <a href="{%url 'students:student_list'%}"
+        
+        style="margin-top: 30px;">Cancel</a>
+    </body>
+</html>

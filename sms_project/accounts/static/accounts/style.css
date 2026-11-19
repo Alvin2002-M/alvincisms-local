@@ -1,0 +1,65 @@
+.system-utils-info {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    width: 70%;
+    margin: 20px 0;
+}
+
+.system-utils-info > div {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Remove the horizontal lines from affecting the layout */
+.system-utils-info hr {
+    display: none;
+}
+
+/* License section */
+.license {
+    display: flex;
+    align-items: center;
+}
+
+/* Alert styling */
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Section headings */
+.system-utils-info p:first-child {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Sync button */
+.sync-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 16px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.sync-button:hover {
+    background-color: #0056b3;
+}

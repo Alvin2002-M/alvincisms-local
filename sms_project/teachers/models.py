@@ -31,6 +31,11 @@ class Class(BaseModel):
         related_name='grades',
         null=True
     )
+    next_class = models.ForeignKey("self",
+                                   on_delete=models.SET_NULL,
+                                   blank=True,
+                                   null=True,
+                                   related_name="previous_class")
 
     
     def __str__(self):

@@ -1,6 +1,6 @@
 from django import forms
 from .models import AcademicSetting,GradeBoundary,LevelBoundary
-from results.models import AssessmentType
+from results.models import Assessment
 
 class AcademicSettingsForm(forms.ModelForm):
     class Meta:
@@ -20,6 +20,6 @@ class GradeBoundaryForm(forms.ModelForm):
 
 class AddAssessmentForm(forms.ModelForm):
     class Meta:
-        model = AssessmentType
+        model = Assessment
         fields = "__all__"
 

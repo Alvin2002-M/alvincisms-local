@@ -1,5 +1,5 @@
 from sync.models import SyncQueue
-from sync.services import build_payload
+from sync.utils import build_payload
 
 def queue_sync(instance,action):
     payload = build_payload(instance)

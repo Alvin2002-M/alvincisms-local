@@ -9,56 +9,742 @@
             <h1>ST IRENE ACADEMY</h1>
             <P>HELLO ADMIN ; WELCOME TO ALVINCI SCHOOL GRADING SYSTEM SETTING SPACE</P>
         </div>
-        <div class="settings">
-            <meta charset="UTF-8">
-            <form method="Post">
-                {% csrf_token %}
 
-                <h3>Academic Setup</h3>
+        <div class="progress">
+            <h3 style="color: green;">progress :<p id = "progress-text"></p></h3></div>
+           
+
+        <form method="Post">
+                {% csrf_token %}
+            <div class="settings-step">
+                <h3>School Setup</h3>
+
                 {{ form.curriculum_type.label_tag }}
                 {{ form.curriculum_type }}
-    
 
-                <hr>
-
-                <h3>Type of the school</h3>
                 {{ form.school_type.label_tag}}
                 {{ form.school_type}}
 
-                <hr>
+                <button type="button" class="back-btn">Previous</button>
+                <button type="button" class="next-btn">continue</button>
+    
 
-                <h3>Name of the school</h3>
+            </div>
+
+            <div class="settings-step">
+                <h3>Basic school information</h3>
+
                 {{form.school_name.label_tag}}
                 {{form.school_name}}
 
-                <hr>
+                {{form.phone.label_tag}}
+                {{form.phone}}
 
-                <h3>Calculation Rules</h3>
+                {{form.email.label_tag}}
+                {{form.email}}
+
+                <button type="button" class="back-btn">Previous</button>
+                <button type="button" class="next-btn">continue</button>
+
+            </div>
+
+            <div class="settings-step">
+                <h3>Exam scores Calculation</h3>
+    
                 {{ form.calculation_method.label_tag }}
                 {{ form.calculation_method }}
 
-               <hr>
+                <button type="button" class="back-btn">Previous</button>
+                <button type="button" class="next-btn">continue</button>
 
-               <h3>Ranking Rules</h3>
-               {{ form.ranking_method.label_tag }}
-               {{ form.ranking_method }}
+            </div>
 
-               {{ form.show_position.label_tag }}
-               {{ form.show_position }}
+            <div class="settings-step">
+                <h3>Subjects creation</h3>
 
-               <hr>
+                {{form.expected_subjects.label_tag}}
+                {{form.expected_subjects}}
 
-               <h3>Pass Rules</h3>
-               {{ form.pass_mark.label_tag }}
-               {{ form.pass_mark }}
+                <div id ="subjects_container"></div>
 
-              <hr>
+                <button type="button" class="back-btn">Previous</button>
+                <button type="button" class="next-btn">continue</button>
 
+            </div>
+
+            <div class="settings-step">
+                <h3>School level creation</h3>
+
+                {{form.expected_levels.label_tag}}
+                {{form.expected_levels}}
+
+                <div id ="levels_container"></div>
+
+                <button type="button" class="back-btn">Previous</button>
+                <button type="button" class="next-btn">continue</button>
+
+            </div>
+            <div class="settings-step">
+                <h3>subject assignment</h3>
+                 <button type="button" onclick="generateAssignment()"
+                       style="margin-top: 20px;
+                              margin-bottom: 10px;
+                              background-color: green;
+                              color: white;
+                              border-radius: 2mm;">
+                       Generate Subject Assignment
+               </button>
+               <div id="level_subject_container"></div>
+
+               <button type="button" class="back-btn">Previous</button>
+               <button type="button" class="next-btn">continue</button>
+
+            </div>
+
+            <div class="settings-step">
+                <h3>Classes creation</h3>
+
+                {{form.expected_classes.label_tag}}
+                {{form.expected_classes}}
+                 <br></br>
+                 <small>
+                    Enter the class name only. Examples: Grade 1, Grade 2, Grade 3,
+                    Form 1, Form 2. Do not include the stream name (e.g. use
+                    "Grade 1", not "Grade 1A").
+                 </small>
+
+                <div id ="class_container">
+                           
+                        
+                </div>
+
+                <button type="button" class="back-btn">Previous</button>
+                <button type="button" class="next-btn">continue</button>
+            </div>
+            
+            <div class="settings-step">
+                <h3>Creation of school streams</h3>
+
+                {{form.expected_streams.label_tag}}
+                {{form.expected_streams}}
+
+                <div id="stream_container"></div>
+
+                <button type="button" class="back-btn">Previous</button>
+                <button type="button" class="next-btn">continue</button>
+
+            </div>         
+
+            <button type="submit">Save Settings</button>
+
+        </form>
+
+            <script>
+                let currentStep = 0;
+                const steps = document.querySelectorAll(".settings-step");
         
 
-              <button type="submit">Save Settings</button>
+                const subjectInputs = document.getElementById("id_expected_subjects");
+                const levelInputs = document.getElementById("id_expected_levels");
+                const classInputs = document.getElementById("id_expected_classes");
+                const streamInputs = document.getElementById("id_expected_streams");
 
-            </form>
+                const subjectContainer = document.getElementById("subjects_container");
+                const levelContainer = document.getElementById("levels_container");
+                const classContainer = document.getElementById("class_container");
+                const streamContainer = document.getElementById("stream_container");
+                const assignmentContainer = document.getElementById("level_subject_container");
+
+
+
+                function showSteps(stepNumber) {
+
+                    steps.forEach(function(step,index) {
+
+                        if( index === stepNumber){
+                            step.style.display = "block";
+                        
+                        }else{
+                            step.style.display = "none";
+                        }
+
+    
+                        const firstField = steps[stepNumber].querySelector(
+                               "input:not([type='hidden']):not([disabled]), select:not([disabled]), textarea:not([disabled])"
+                        );
+
+                        if (firstField) {
+                           firstField.focus();
+                          }
+                    });
+                    updateProgress();
+               
+                }
+               
+
+                
+                
+
+
+                document.querySelectorAll(".next-btn").forEach(function(button)
+                         {button.addEventListener("click",function()
+                         {if (currentStep < steps.length - 1){
+                              currentStep ++;
+
+                             
+                         } 
+                         showSteps(currentStep);
+                        });
+                    });
+
+                document.querySelectorAll(".back-btn").forEach(function(button){
+                    button.addEventListener("click",function()
+                    {if (currentStep > 0)
+                    {currentStep--;
+                     
+                    showSteps(currentStep);
+                    }
+                    });
+                });
+
+                
+
+                function updateProgress() {
+                    const progress = document.getElementById("progress-text");
+
+                    progress.textContent = "step " +(currentStep + 1)  + " out of " + steps.length;
+                }
+
+                subjectsData = {};
+
+                function saveSubjectsData(){
+                    const rows = document.querySelectorAll(".subject-row");
+
+                    rows.forEach(function(row){
+                        const index = row.dataset.index;
+                        const nameInput = row.querySelector(".subject-input");
+                        const codeInput = row.querySelector(".subject-code");
+
+                        subjectsData[index] = {
+                            name:
+                               nameInput.value.trim(),
+                            code:
+                               codeInput.value.trim()
+                        };
+                    });
+                }
+               
+                function generateSubjects() {
+                    saveSubjectsData();
+
+                    subjectContainer.innerHTML = "";
+
+                    const count = parseInt(subjectInputs.value) || 0;
+
+                    for (let i = 1; i <= count;i++) {
+                        const row = document.createElement('div');
+                        row.className = "subject-row";
+                        row.dataset.index = i;
+
+
+                        const saved = subjectsData[i] || {};
+
+                        row.innerHTML = `
+                                         <div>
+                                            <label>subject${i}</label>
+                                                <input
+                                                    type="text"
+                                                    name = "subjects"
+                                                    class = "subject-input"
+                                                    placeholder = "eg Mathematics,Technology"
+                                                    value = "${saved.name||''}">
+
+                                            <label>subject code</label>
+                                                  <input
+                                                       type = "text"
+                                                       name = "subject_${i}_code"
+                                                       class = "subject-code"
+                                                       placeholder = "eg.math001,tech002"
+                                                       value = "${saved.code||''}">
+                                                
+                                            </div>`;
+                        subjectContainer.appendChild(row);
+                    }
+
+                    generateAssignment();
+                    
+                    
+                }
+
+                levelsData = {};
+
+                function saveLevelsData(){
+                    const rows = document.querySelectorAll(".level-row");
+
+                    rows.forEach(function(row){
+
+                        const index = row.dataset.index;
+                        const nameInput = row.querySelector(".level-input");
+
+
+                        levelsData[index] = {name:
+                                              nameInput.value.trim()
+                                              
+                        };
+
+                    });
+                }
+                
+                function generateLevels(){
+                    saveLevelsData();
+
+                    levelContainer.innerHTML = "";
+                    const count = parseInt(levelInputs.value) || 0;
+
+                    for (let i = 1;i <= count;i++) {
+                         const row = document.createElement('div');
+                         row.className = "level-row";
+                         row.dataset.index = i;
+
+                         const saved = levelsData[i] || {};
+
+                         row.innerHTML = `
+                                          <div>
+                                                <label>level${i}</label>
+                                                    <input
+                                                          type = "text"
+                                                          name = "levels"
+                                                          class = "level-input"
+                                                          value = "${saved.name || ''}"
+                                                          placeholder = "eg.Junior Secondary"
+                                                          required>
+                                            </div>`;
+                         levelContainer.appendChild(row);
+
+
+                    }
+            
+                    generateAssignment();
+                    generateClass();
+                }
+               
+
+                
+               let assignmentData = {};
+
+               function saveAssignmentData(){
+                const sections = document.querySelectorAll(".assignment-container");
+
+                sections.forEach(function(section){
+
+                    const heading = section.querySelector("h3");
+
+                    if (!heading){
+                        return;
+                    }
+
+                    const levelName = heading.textContent
+                    .replace("Subjects for","").trim();
+
+                    if (!assignmentData[levelName]){
+                        assignmentData[levelName] = {};
+                    }
+
+                    const checkboxes = section.querySelectorAll("input[type='checkbox']");
+
+                    checkboxes.forEach(function(checkbox){
+                        const subjectName = checkbox.value;
+                        assignmentData[levelName][subjectName] = checkbox.checked;
+                    });
+
+
+                });
+               }
+
+                function generateAssignment() {
+                    saveAssignmentData();
+
+                    assignmentContainer.innerHTML = "";
+
+                    const levelFields = document.querySelectorAll(".level-input");
+                    const subjectFields = document.querySelectorAll(".subject-input");
+
+                    if (levelFields.length === 0 || subjectFields.length === 0) {
+                        return;
+                    }
+
+                    levelFields.forEach(function (levelField,levelIndex) {
+                        const levelName = levelField.value.trim();
+
+                        if (levelName === "") {
+                            return;
+                        }
+
+                        const levelSection = document.createElement("div");
+                        levelSection.classList.add("assignment-container");
+
+                        const heading = document.createElement("h3");
+                        heading.textContent = "Subjects for " + levelName;
+
+                        levelSection.appendChild(heading);
+
+                        subjectFields.forEach(function(subjectField) {
+                            const subjectName = subjectField.value.trim();
+
+                            if (subjectName === ""){
+                                return;
+                            }
+
+                            const label = document.createElement("label");
+
+                            const checkBox = document.createElement("input");
+
+                            checkBox.type = "checkbox";
+                            checkBox.name = `level_${levelIndex + 1}_subject`;
+                            checkBox.value = subjectName;
+
+                            checkBox.checked =
+                                  assignmentData[levelName]?.[subjectName] || false;
+
+                            label.appendChild(checkBox);
+
+                            label.appendChild(document.createTextNode("" + subjectName));
+                            levelSection.appendChild(label);
+                            levelSection.appendChild(document.createElement("br"));
+
+                        })
+
+                        assignmentContainer.appendChild(levelSection);
+                    })
+                    
+                }
+              
+                document.addEventListener("input",function(event){
+                    if (event.target.classList.contains('level-input') || 
+                        event.target.classList.contains('subject-input')){
+                            generateAssignment();
+
+                            if (event.target.classList.contains('level-input')){
+                                generateClass();
+                            }
+                        };
+                });
+
+                let classData = {};
+
+                function saveClassData(){
+                    const rows = document.querySelectorAll(".class-row");
+
+                    rows.forEach(function(row){
+                        const index = row.dataset.index;
+                        const nameInput = row.querySelector(".class-name");
+                        const levelSelect = row.querySelector(".class-level");
+                        const nextClassInput = row.querySelector(".next-class");
+
+
+                        classData[index] = {name:
+                                               nameInput.value.trim(),
+                                            level:
+                                               levelSelect.value.trim(),
+                                            next:
+                                               nextClassInput.value.trim()
+
+                        };
+                    });
+                }
+    
+
+                function generateClass() {
+                    saveClassData();
+
+                    classContainer.innerHTML = "";
+
+                    const count = parseInt(classInputs.value) || 0;
+                    const levelCount = parseInt(levelInputs.value) || 0;
+                    const levelFields = document.querySelectorAll(".level-input");
+
+                    let educationLevelNames = [];
+
+                    levelFields.forEach(function(field){
+                        const levelName = field.value.trim();
+
+                        if (levelName !== ""){
+                            educationLevelNames.push(levelName);
+                        }
+                        
+                    });
+
+                    
+
+                    for (let i = 1; i <= count; i++) {
+
+                        const row = document.createElement('div');
+                        row.className = "class-row";
+                        row.dataset.index = i;
+
+                        let levelOptions = "";
+
+                        educationLevelNames.forEach(function(levelName,index){
+                            levelOptions += `<option value ="${index+1}">${levelName}</option>`;
+                        });
+
+                        const saved = classData[i] || {};
+
+                        row.innerHTML += `
+                                <div class = "class-field">
+                                    <label>Class ${i}</label>
+                                    <input
+                                          type = "text"
+                                          class = "class-name"
+                                          name = "classes"
+                                          value = "${saved.name || ''}"
+                                          required>
+                                      
+
+                                    <label>Education level</label>
+                                    <select
+                                           name = "class_${i}_level"
+                                           class = "class-level"
+                                           required>
+                                           ${levelOptions}
+                                           </select>
+
+                                    <label>next class</label>
+                                    <input
+                                          type="text"
+                                          name = "next_class_${i}"
+                                          class = "next-class"
+                                          value = "${saved.next || ''}"
+                                          required>
+                        
+                            
+                                
+                                </div>`;
+                        const levelSelect = row.querySelector(".class-level");
+
+                        if (saved.level){
+                            levelSelect.value = saved.level;
+                        }
+                        classContainer.appendChild(row);       
+
+                    }
+                    generateStream();
+                    
+                }
+
+                document.addEventListener("input",function(event){
+                    if (event.target.classList.contains("class-input")){
+                        generateStream();
+                    };
+                });
+                
+                let streamData = {};
+                function saveStreamData(){
+                    const rows = document.querySelectorAll(".stream-row");
+
+                    rows.forEach(function(row){
+                        const index = row.dataset.index;
+                        const nameInput = row.querySelector(".stream-name");
+                        const classSelect = row.querySelector(".stream-class");
+
+                        streamData[index] = {
+                                             name:
+                                                nameInput.value.trim(),
+                                             class:
+                                                classSelect.value.trim()
+                        };
+                    });
+                }
+               
+
+                function generateStream() {
+                    saveStreamData();
+
+                    console.log("generateStream is running");
+                    console.log("stream count:", streamInputs.value);
+
+                    streamContainer.innerHTML = "";
+
+                    const streamCount = parseInt(streamInputs.value) || 0;
+                    const classFields = document.querySelectorAll(".class-name");
+
+                    let gradeNames = [];
+
+                    classFields.forEach(function(field){
+                        const className = field.value.trim();
+
+                        if(className !== ""){
+                            gradeNames.push(className);
+                        }
+                    });
+
+                    for (let i = 1; i <= streamCount;i++) {
+
+                        const row = document.createElement('div');
+                        row.className = "stream-row";
+                        row.dataset.index = i;
+
+                        let classOptions = "";
+
+                        gradeNames.forEach(function(className,index){
+                            classOptions += `<option value = ${index + 1}>${className}</option>`;
+                        });
+
+                        const saved = streamData[i] || {};
+
+                        row.innerHTML += `
+                                        <div>
+                                            <label>Stream ${i}<label>
+                                                <input
+                                                     type = "text"
+                                                     name = "stream_${i}"
+                                                     class = "stream-name"
+                                                     value = "${saved.name || ''}"
+                                                     required>
+
+                                            <label>Grade</label>
+                                                 <select
+                                                  name = "stream_${i}_grade"
+                                                  class = "stream-class"
+                                                  required>
+                                                  ${classOptions}
+                                                  </select>
+
+                                        </div>
+                        `;
+
+                        const classSelect = row.querySelector(".stream-class");
+
+                        if (saved.class){
+                            classSelect.value = saved.class;
+                        }
+                    streamContainer.appendChild(row);
+                    }
+                }
+                   
+
+                
+                
+
+                levelInputs.addEventListener("input",generateLevels);
+                classInputs.addEventListener("input",generateClass);
+                subjectInputs.addEventListener("input",generateSubjects);
+                streamInputs.addEventListener("input",generateStream);
+
+                
+                showSteps(currentStep);
+                saveClassData();
+                saveStreamData();
+                generateLevels();
+                generateSubjects();
+                generateAssignment();
+                generateClass();
+                generateStream();
+
+
+                document.querySelector("form").addEventListener("keydown",function(event){
+
+                    console.log("Key pressed:", event.key);
+                    console.log("Current value:", event.target.value);
+
+                    const currentStepElement = steps[currentStep];
+            
+                    if(event.target.tagName === "BUTTON"){
+                        if (event.key === "Enter"){
+        
+                            event.preventDefault();
+                            
+                            if (event.shiftKey){
+
+                                console.log("shift + enter on button");
+
+                                const backButton = currentStepElement.querySelector(".back-btn");
+                                 if (backButton){
+                                    console.log("clicking back button");
+                                    backButton.click();
+                                 }
+                            } else {
+                                console.log("enter is being pressed on button");
+                                event.target.click();
+                            }
+                        }
+
+                        return;
+                    }
+
+
+                   
+
+                    const fields = Array.from(
+                        currentStepElement.querySelectorAll("input:not([type='hidden']),select:not([disabled]),textarea:not([disabled])")
+                    );
+
+                    const currentIndex = fields.indexOf(event.target);
+
+                    if (currentIndex === -1){
+                        console.log("field was not found")
+                        return;
+                    }
+                    
+                    console.log("Current field index:", currentIndex);
+                    console.log("Number of fields:", fields.length);
+
+
+
+                    if (event.key === "Enter" && event.shiftKey
+                    ){
+                        event.preventDefault();
+
+                        if (currentIndex > 0) {
+                            console.log("moving to the previous field")
+
+                            fields[currentIndex - 1].focus();
+                        }
+
+                        else {
+                            const backButton = currentStepElement.querySelector(".back-btn");
+
+                            console.log("back button found");
+
+                            if (backButton){
+                                console.log("clicking the back button")
+
+                                backButton.click();
+                            }
+                        }
+
+                        return;
+                    }
+
+                    if (event.key === "Enter"
+                    )
+
+                    {
+
+                        event.preventDefault();
+
+                        if (currentIndex < fields.length - 1){
+                            console.log("moving to the next field")
+                            fields[currentIndex + 1].focus();
+                        }
+
+                        else {
+                            console.log("This is the last field")
+                            const nextButton = currentStepElement.querySelector(".next-btn");
+
+                            if (nextButton){
+                                console.log("clicking next button")
+                                nextButton.click();
+                            }
+                        }
+                    }
+
+                    
+                    
+                });
+                
+
+            </script>
     
 
         </div>

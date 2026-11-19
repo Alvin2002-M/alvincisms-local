@@ -6,8 +6,7 @@ from results.models import Subject
 class StudentForm(forms.ModelForm):
     class Meta:
         model = Student
-        fields = ['first_name','last_name','admission_num','age','student_class',
-                  'stream','parent_phone','date_of_birth']
+        fields = "__all__"
 class StudentUploadForm(forms.Form):
     fields = forms.FileField
 
@@ -33,7 +32,7 @@ class EducationlevelForm(forms.ModelForm):
             subjects_no = cleaned_data.get("subject_no")
 
         
-            if subjects and len(subjects)  != subjects_no:
+            if subjects and subjects.count()  != subjects_no:
                 raise forms.ValidationError(f"please select {subjects_no} subjects as required")
             
             return cleaned_data

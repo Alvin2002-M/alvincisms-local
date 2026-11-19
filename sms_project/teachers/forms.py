@@ -3,6 +3,7 @@ from .models import TeacherAssignment,Teacher,ClassTeacher,Class,Stream
 from results.models import Subject
 from django.urls import reverse_lazy
 from uuid import UUID
+from students.models import EducationLevel
 
 class TeacherForm(forms.ModelForm):
     class Meta:
@@ -13,13 +14,16 @@ class TeacherForm(forms.ModelForm):
             super().__init__(*args,**kwargs)
 
             classes_exists = Class.Objects.exists()
+            subject_exists = Subject.objects.exists()
 
-            if not classes_exists:
+            if not classes_exists :
                 self.fields["student_class"].queryset = Class.objects.none()
-                self.fields["subject"].queryset = Subject.objects.all()
-
                 self.fields["student_class"].help_text = "no classes available. please create classes first."
-                self.fields["subject"].help_text = "Subjects cannot be selected without classess"
+            
+
+            if not subject_exists:
+                self.fields["subject"].queryset= Subject.objects.none()
+                self.fields["subject"].help_text = "no subjects available .please create subjects"
 
 
     
@@ -68,28 +72,25 @@ class AddClassForm(forms.ModelForm):
     class Meta:
         model = Class
         fields = '__all__'
+
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+
+        level_exists = EducationLevel.objects.exists()
+
+        if not level_exists:
+            self.fields["education_level"].queryset = EducationLevel.objects.none()
+            self.fields["education_level"].help_text ="please add education levels"
+
+        
+
+        
+
+    
 class AddStreamForm(forms.ModelForm):
     class Meta:
         model = Stream
         fields = '__all__'
 
-class AddTeacherAssignmentForm(forms.ModelForm):
-    class Meta:
-        model = TeacherAssignment
-        fields = "__all__"
 
-    def __init__(self,*args,**kwargs):
-        super().__init__(*args,**kwargs)
-        self.fields["subject"].queryset = Subject.objects.none()
-
-        if "student_class" in self.data:
-            try:
-               class_id = (UUID(self.data.get("student_class")))
-
-               student_class = Class.objects.get(pk=class_id)
-               self.fields["subject"].queryset = Subject.objects.filter(
-                  levelsubject__level = student_class.education_level
-               )
-            except (ValueError,TypeError,Class.DoesNotExist):
-                pass
 

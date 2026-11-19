@@ -48,6 +48,17 @@ def get_grade(score):
             return g.grade
 
     return "-"
+def get_points(score):
+    grades = GradeBoundary.objects.filter().order_by('-min_score')
+
+    for g in grades:
+        if score >= g.min_score:
+            return g.points
+    return "-"
+
+
+
+
 
 def get_level(score):
     settings = AcademicSetting.objects.first()
@@ -66,17 +77,33 @@ def student_summary(student,exam,subjects):
 
     scores =[]
     student_levels=[]
+    subject_results = []
     for subject in subjects:
         score = calculate_subject_score(subject,exam,student)
         level = get_level(score)
-        scores.append(score)
+        scores.append(score) if score != -1 else 0
         student_levels.append(level)
+        subject_results.append({
+            "subject":subject,
+            "score":score,
+            "level":level
+        })
     
     avg = sum(scores) / len(scores) if scores else 0
 
-    return{'student':student,
+    if "N/A" in student_levels:
+        student_level = "N/A"
+    else:
+        student_level = majority_level(student_levels)
+
+    if student_level == "Mixed":
+        get_level(avg)
+    else:
+        student_level
+
+    return{"subject_results":subject_results,
            'student_overall_average':avg,
-           'student_overall_level':majority_level(student_levels)}
+           'student_overall_level':student_level}
 
 def subject_class_summary(students,subject,exam):
     scores = []

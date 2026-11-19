@@ -1,9 +1,9 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from students.models import Student,EducationLevel,LevelSubject
-from results.models import Subject ,AssessmentType, AssessmentResults, Exam
+from results.models import Subject ,Assessment, AssessmentResults, Exam,Task,TaskResults,AssessResults
 from django.db.models import Q
 from django.contrib import messages
-from .forms import ExamForm,SubjectForm
+from .forms import ExamForm,SubjectForm,AssessForm,TaskForm
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse
 from teachers.models import Teacher,TeacherAssignment,ClassTeacher,Stream,Class
@@ -12,6 +12,7 @@ from grading.models import AcademicSetting
 from uuid import UUID
 from accounts.decorators import role_required
 from accounts.models import Staff
+import uuid
 
 
 @login_required
@@ -23,6 +24,7 @@ def teacher_enter_scores(request,exam_id):
     
 
     assignments = TeacherAssignment.objects.filter(teacher=teacher).select_related('subject','student_class')
+
    
     assessmenttypes = AssessmentType.objects.all()
     search_query = request.GET.get('search','')
@@ -31,7 +33,7 @@ def teacher_enter_scores(request,exam_id):
     selected_assignment = None
     if selected_assignment_id:
            try:
-              selected_assignment = assignments.filter(id=UUID(selected_assignment_id)).first()
+              selected_assignment = assignments.filter(id=selected_assignment_id).first()
            except (ValueError, TypeError):
               selected_assignment = None
    
@@ -49,7 +51,7 @@ def teacher_enter_scores(request,exam_id):
     students = Student.objects.filter(filters).distinct()
 
     if selected_assignment:
-        results = AssessmentResults.objects.filter(exam=exam,student__in=students,subject=selected_assignment.subject).select_related('student','subject','assessmenttype')
+        results = AssessmentResults.objects.filter(exam=exam,student__in=students,subject=selected_assignment.subject).select_related('assessmenttype')
         
         
     else:
@@ -869,6 +871,207 @@ def edlist_exams(request):
     return render(request,'results/ed_list_exams.html',context)
 
 
+def assessment_list(request):
+    assessments = Assessment.objects.all()
+    context = {"assessments":assessments}
+    return render(request,"results/assessment_list.html",context)
+    
+
+def create_assessment(request):
+    staff = get_object_or_404(Staff,user=request.user)
+    teacher = get_object_or_404(Teacher,staff_no = staff.staff_no)
+    assignments = TeacherAssignment.objects.filter(teacher=teacher)
+
+    selected_assignment_id = request.POST.get("assignment") or request.GET.get("assignment")
+
+    selected_assignment = None
+    if selected_assignment_id:
+        selected_assignment = assignments.get(id=uuid.UUID(selected_assignment_id))
+
+    if request.method == "POST" and selected_assignment:
+        form = AssessForm(request.POST)
+        if form.is_valid():
+            assessment = form.save(commit=False)
+
+            assessment.subject = selected_assignment.subject
+            assessment.stream = selected_assignment.stream
+            assessment.save()
+
+            scoring_method = form.cleaned_data.get("scoring_method")
+            if scoring_method == "tasks":
+                task_names = request.POST.getlist("tasks")
+                for i,task_name in enumerate(task_names,start=1):
+                    max = request.post.get(f"scoretask_{i}_assess")
+
+                    Task.objects.create(name = task_name,
+                                        max_score = max,
+                                        assessment=assessment)
+
+            return redirect("results:assessment_list")
+
+    else:
+        form = AssessForm()
+    context ={"assignments":assignments,
+              "teacher":teacher,
+              "form":form,
+              "seleceted_assignment":selected_assignment}
+    return render(request,"results/create_assessment.html",context)
+
+def edit_assessment(request,assessment_id):
+    assessment = get_object_or_404(Assessment,id=assessment_id)
+
+    if request.method == "POST":
+        form = AssessForm(request.POST,instance=assessment)
+
+        if form.is_valid():
+            form.save()
+    else:
+        form = AssessForm(instance=assessment)
+
+    context = {"assessment":assessment,
+               "form":form}
+
+    return render(request,"results/edit_assessment.html",context)
+
+
+def delete_assessment(request,assessment_id):
+    assessment = get_object_or_404(Assessment,id=assessment_id)
+
+    if request.method == "POST":
+        assessment.is_delete = True
+
+    context = {"assessment":assessment}
+
+    return render(request,"results/confirm_delete_assessment",context)
+
+def edit_task(request,task_id):
+    task = get_object_or_404(task,id=task_id)
+
+    if request.method == "POST":
+        form = TaskForm(request.POST,instance=task)
+
+        if form.is_valid():
+            form.save()
+    else:
+        form = TaskForm(instance=task)
+
+    context = {"task":task,
+               "form":form}
+
+    return render(request,"results/edit_assessment.html",context)
+
+
+def delete_task(request,task_id):
+    task = get_object_or_404(Assessment,id=task_id)
+
+    if request.method == "POST":
+        task.is_delete = True
+
+    context = {"task":task}
+    
+    return render(request,"results/confirm_delete_assessment",context)
+
+def teacher_assessment_results(request,assessment_id):
+    assessment = get_object_or_404(Assessment,id=assessment_id)
+    tasks = Task.objects.filter(assessment=assessment)
+    students = Student.objects.filter(stream = assessment.stream)
+
+    task_results = TaskResults.objects.filter(student__in = students,task__in = tasks)
+    assess_results = AssessResults.objects.filter(assessment=assessment,student__in = students)
+    result_lookup ={}
+
+
+    if request.method == "POST":
+       tasks_exists = tasks.exists()
+
+       if tasks_exists:
+         task_scores = []
+         for student in students:
+            for task in tasks:
+              key = f"score_{student.id}_{task.id}"
+              score = request.POST.get(key)
+
+              task_scores.append(score)
+
+              if score == "":
+                 messages.error(request,"Please enter a score!")
+
+              try:
+                 score = float(score)
+              except ValueError as e:
+                 messages.error(request,f"Please correct: {e.detail}")
+
+              if score < 0:
+                 messages.error(request,"Please the score cannot be negative")
+
+              if score > task.max_score:
+                 messages.error(request,f"The score for the above task cannot exceed {task.max_score}.")
+
+              TaskResults.objects.update_or_create(
+                 student = student,
+                 task = task,
+                 defaults={"score":float(score)}
+             )
+            total_score = sum(task_scores)
+            AssessResults.objects.update_or_create(
+                student = student,
+                assessment = assessment,
+                default = {"score":float(total_score)}
+                
+            )
+       else:
+           for student in students:
+               key = f"score_{student.id}" 
+               score = request.POST.get(key)
+
+               if score == "":
+                    messages.error(request,"Please enter a score!")
+
+               try:
+                  score = float(score)
+               except ValueError as e:
+                   messages.error(request,f"Please correct: {e.detail}")
+
+               if score < 0:
+                   messages.error(request,"Please the score cannot be negative")
+                
+               if score > assessment.max_score:
+                   messages.error(request,f"The score for the above assessment cannot exceed {task.max_score}.")
+
+               AssessResults.objects.update_or_create(
+                   student = student,
+                   assessment = assessment,
+                   defaults={"score":float(score)}
+
+               )  
+                             
+               
+    context = {
+        "students":students,
+        "tasks":tasks,
+        "assessment":assessment,
+        "results":task_results,
+        "assess_results":assess_results,
+        "tasks_exists":tasks_exists,
+        "lookup":result_lookup
+    }
+
+    return render(request,"results/teacher_assessment_results.html",context)
+
+    
+
+    
+
+            
+
+                
+
+
+
+
+
+
+
 
 
 
@@ -879,4 +1082,4 @@ def edlist_exams(request):
 
 
     
-# Create your
+# Create you

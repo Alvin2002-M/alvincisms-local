@@ -26,5 +26,6 @@ urlpatterns = [
     path('accounts/',include('accounts.web.urls')),
     path('teachers/',include('teachers.web.urls')),
     path('grading/',include('grading.web.urls', namespace = 'grading')),
+    path('message/',include('message.web.urls',namespace="message")),
     
 ]

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>import mapping</title>
+    </head>
+
+    <body>
+         <h2>Mapping import columns to system fields</h2>
+
+         <p>Match the columns for your file to the system fields</p>
+
+         {%if errors%}
+
+         <div>
+            <p>Fix the following:</p>
+            <ul>
+                {%for error in errors%}
+               <li>
+                   {{error}}
+               </li>
+               {%endfor%}
+            </ul>
+            
+         </div>
+         {%endif%}
+
+         <form  method="POST">
+
+            {%csrf_token%}
+
+            <label for="admission_num"><strong>Admission no</strong></label>
+            <select name="admission_num" id="admission_num">
+                <option value="">select a column</option>
+                <option value="__GENERATE__"
+                  {% if mapping.name == "Not Available" %}selected{% endif %}>generate</option>
+                {% for column in columns %}
+                    <option value="{{column}}"
+                     {% if mapping.admission_num == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br></br>
+
+            <div class="admission-settings" style="display: none;">
+                <P style="color: green;">Fill in the inputs to design the admission number</P>
+                {%if first_time%}
+                    <label for="prefix">Prefix</label>
+                    <input type="text"
+                           name="prefix"
+                           id="prefix"
+                           >
+
+                    <label for="dig">TOTAL DIGITS IN ADMISSION NUMBER</label>
+                    <input type="number"
+                           name="dig"
+                           id="dig"
+                           >
+                {%endif%}
+                
+                <label for="year">year</label>
+                <input type="number"
+                       name="year"
+                       id="year"
+                       value="{{year|default:2026}}">
+
+                <label for="start_number">start number</label>
+                <input type="number"
+                       name="start_number"
+                       id="start_number"
+                       placeholder="e.g 1"
+                       value ="{{start_number|default:next}}">
+
+            </div>
+
+            <p>ADMISSION NUMBER PREVIEW:
+                <strong id="admission_preview"></strong></p>
+
+            <label for="name"><strong>Name</strong></label>
+            <select name="name" id="name">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                    {% if mapping.name == "Not Available" %}selected{% endif %}>not available</option>
+                {% for column in columns %}
+                    <option value="{{column}}"
+                      {% if mapping.name == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+             
+            <br></br>
+
+            <label for="age"><strong>Age</strong></label>
+            <select name="age" id="age">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                   {% if mapping.age == "Not Available" %}selected{% endif %}>not available</option>
+                {% for column in columns %}
+                <option value="{{column}}"
+                   {% if mapping.age == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+             
+            <br></br>
+
+            <label for="student_class"><strong>Class</strong></label>
+            <select name="student_class" id="student_class">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                   {% if mapping.student_class == "Not Available" %}selected{% endif %}>not available</option>
+                {% for column in columns %}
+                <option value="{{column}}"
+                   {% if mapping.student_class == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br></br>
+
+            <label for="stream"><strong>Stream</strong></label>
+            <select name="stream" id="stream">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                  {% if mapping.stream == "Not Available" %}selected{% endif %}>not available</option>
+                {% for column in columns %}
+                <option value="{{column}}"
+                   {% if mapping.stream == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br><br>
+        
+
+            <label for="parent_phone"><strong>Parent Contact</strong></label>
+            <select name="parent_phone" id="parent_phone">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                   {% if mapping.parent_phone == "Not Available" %}selected{% endif %}>not available</option>
+                {% for column in columns %}
+                <option value="{{column}}">{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br></br>
+
+            <label for="admission_date"><strong>Admission Date</strong></label>
+            <select name="admission_date" id="admission_date">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                   {% if mapping.admission_date == "Not Available" %}selected{% endif %}>not available</option>
+                {% for column in columns %}
+                <option value="{{column}}"
+                  {% if mapping.admission_date == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br></br>
+
+            <label for="date_of_birth"><strong>Date of Birth</strong></label>
+            <select name="date_of_birth" id="date_of_birth">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                    {% if mapping.date_of_birth == "Not Available" %}selected{% endif %}>not available</option>
+                {% for column in columns %}
+                <option value="{{column}}"
+                    {% if mapping.date_of_birth == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+            
+            <br></br>
+
+            <label for="home_area"><strong>Home Area</strong></label>
+            <select name="home_area" id="home_area">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                     {% if mapping.home_area == "Not Available" %}selected{% endif %}>not available</option>
+                {%for column in columns%}
+                <option value="{{column}}"
+                     {% if mapping.home_area == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br></br>
+
+            <label for="medical_notes"><strong>Medical Notes</strong></label>
+            <select name="medical" id="medical">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                   {% if mapping.medical_notes == "Not Available" %}selected{% endif %}>not available</option>
+                {%for column in columns%}
+                <option value="{{column}}"
+                     {% if mapping.medical_notes == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br></br>
+
+            <label for="gender"><strong>Gender</strong></label>
+            <select name="gender" id="gender">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                   {% if mapping.gender == "Not Available" %}selected{% endif %}>not available</option>
+                {%for column in columns%}
+                <option value="{{column}}"
+                   {% if mapping.gender == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br></br>
+
+            <label for="special"><strong>Special Needs</strong></label>
+            <select name="special" id="special">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                   {% if mapping.special_needs == "Not Available" %}selected{% endif %}>not available</option>
+                {%for column in columns%}
+                <option value="{{column}}"
+                     {% if mapping.special_needs == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br></br>
+
+            <label for="parent_relationship"><strong>Parent Relationship</strong></label>
+            <select name="parent_relationship" id="parent_relationship">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                    {% if mapping.parent_relationship == "Not Available" %}selected{% endif %}>not available</option>
+                {%for column in columns%}
+                <option value="{{column}}"
+                    {% if mapping.parent_relationship == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br></br>
+
+            <label for="alt_phone"><strong>Alternative Phone</strong></label>
+            <select name="alt_phone" id="alt_phone">
+                <option value="">select a column</option>
+                <option value="Not Available"
+                   {% if mapping.alternative_phone == "Not Available" %}selected{% endif %}>not available</option>
+                {%for column in columns%}
+                <option value="{{column}}"
+                    {% if mapping.alternative_phone == column %}selected{% endif %}>{{column}}</option>
+                {%endfor%}
+            </select>
+
+            <br></br>
+
+            <button type="submit" style="background-color: green;
+                                         color: white;
+                                         border-radius: 2mm;
+                                         border-color: green;
+                                         padding: 8px;"
+                                         >mapping finished</button>
+
+
+
+
+
+         </form>
+
+         <script>
+            const admissionSelect = document.getElementById("admission_num");
+            const admissionSetting = document.querySelector(".admission-settings");
+            const prefixInput = document.getElementById("prefix");
+            const digitsInput = document.getElementById("dig");
+          
+
+            let  currentPrefix =  "{{ prefix|default:'' }}";
+
+            let currentDigits =   Number("{{ digits|default:4 }}");
+
+            const separator = "{{ separator|default:'/' }}";
+
+
+            const yearInput = document.getElementById("year");
+            const numberInput = document.getElementById("start_number");
+            const preview = document.getElementById("admission_preview");
+
+            function updateAdmissionPreview() {
+
+                const prefix = prefixInput?prefixInput.value:currentPrefix;
+
+                const digits = digitsInput?Number(digitsInput.value):currentDigits;
+
+                const year = yearInput.value;
+                const number = numberInput.value;
+
+                if (!number) {
+                       preview.textContent = "";
+                        return;
+                   }
+
+
+                const formattedNumber = number.padStart(digits,"0");
+                
+                preview.textContent = `${prefix}${separator}${year}${separator}${formattedNumber}`;
+
+                
+            }
+
+            if (prefixInput){prefixInput.required = true;}
+            if (digitsInput){digitsInput.required = true;}
+            updateAdmissionPreview();
+
+            admissionSelect.addEventListener("change",function(){
+
+
+                if (this.value === "__GENERATE__"){
+                    admissionSetting.style.display = "block";
+
+                    if (prefixInput){prefixInput.required = true;}
+                    if (digitsInput){digitsInput.required = true;}
+                    updateAdmissionPreview();
+                }else{
+                    admissionSetting.style.display = "none";
+
+                    
+                    if (prefixInput){prefixInput.required = false;}
+                    if (digitsInput){digitsInput.required = false;}
+
+                    preview.textContent = "";
+                }
+            });
+
+
+            yearInput.addEventListener("input",updateAdmissionPreview);
+            numberInput.addEventListener("input",updateAdmissionPreview);
+
+            if (prefixInput){
+                prefixInput.addEventListener("input",updateAdmissionPreview);
+            }
+
+            if (digitsInput){
+                digitsInput.addEventListener("input",updateAdmissionPreview);
+            }
+         </script>
+              
+
+
+
+    </body>
+</html>

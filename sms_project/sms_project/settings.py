@@ -11,16 +11,20 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-@mtwg914dji6xr@yjx-e#fe$pdcja%$(cmz8*^%e6+e3akj1&a'
+SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -50,7 +54,8 @@ INSTALLED_APPS = [
     'sync',
     'rest_framework',
     'core',
-    'lock'
+    'license',
+    'message'
 
     
     
@@ -104,7 +109,7 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
     },
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
@@ -140,3 +145,10 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 100000000000000
 
 AUTH_USER_MODEL = 'accounts.CustomUser'
+
+CLOUD_URL = os.getenv("CLOUD_SYNC_URL")
+
+SOURCE = os.getenv("SOURCE")
+
+SYNC_BATCH = os.getenv("SYNC_BATCH")
+SYNC_TIMEOUT = os.getenv("SYNC_TIMEOUT")

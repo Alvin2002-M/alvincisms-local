@@ -1,0 +1,57 @@
+.student-list {
+    width: 100%;
+    border-collapse: collapse;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.student-list th,
+.student-list td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+.student-list th {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.student-list tr:hover {
+    background-color: black;
+    color: white;
+}
+
+.action-links {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    
+}
+
+.action-links a {
+    border: 1px solid #333;
+    padding: 8px 15px;
+    text-decoration: none;
+    display: inline-block;
+    color: white;
+    background-color: green;
+}
+
+.delete-student{
+    border: 2px solid black;
+    border-radius: 2mm;
+    padding: 8px;
+    height: 400px;
+    width: 50%;
+    margin: 0 auto;
+    text-align: center;
+    align-items: baseline;
+    background-color: black;
+    color: #f2f2f2;
+}
+
+

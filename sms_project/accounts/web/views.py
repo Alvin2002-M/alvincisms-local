@@ -9,8 +9,10 @@ from django.contrib import messages
 from teachers.models import Teacher,ClassTeacher
 from accountant.models import Accountant
 from accounts.models import Staff
-from lock.services import license_status
+from license.services import license_status
 from sync.models import SyncLog,SyncQueue
+from sync.web.views import trigger_sync
+from message.models import SmsLogs,SmsAccount,LogDelivery
 
 
 
@@ -163,11 +165,30 @@ def admin_dashboard(request):
     status = license_status()
     pending = SyncQueue.objects.filter(status = "PENDING").count()
     log = SyncLog.objects.order_by("-started_at").first()
+    sms_log = SmsLogs.objects.order_by("-started_at").first()
+    delivery = LogDelivery.objects.order_by("-started_at").first()
+    sms_account = SmsAccount.objects.first()
 
     context = {"licence_status":status,
-               "pending_count":pending,
-               "last_sync":log}
+               "pending":pending,
+               "log":log,
+               "sms_log":sms_log,
+               "delivery":delivery,
+               "sms_account":sms_account}
     return render(request, 'accounts/admin_dashboard.html',context)
+
+def trigger_sync_view(request):
+    try:
+        trigger_sync(request)
+        messages.success(request,"synchronization started successfully")
+        return render(request,"accounts/sync_data.html")
+        
+    except Exception as e:
+        messages.error(request,f"synchronization has failed :  {str(e)}")
+        return render(request,"accounts/sync_data.html")
+        
+
+    
 
  
        

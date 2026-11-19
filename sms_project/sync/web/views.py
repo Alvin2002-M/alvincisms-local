@@ -1,131 +1,170 @@
-from sync.models import SyncQueue,SyncLog
-import requests
+from django.conf import settings
 from django.utils import timezone
-from sync.services import create_headers
-from requests.exceptions import (Timeout,ConnectionError,RequestException,HTTPError)
-from django import settings
+import requests
+from sync.models import SyncLog,SyncQueue
+from requests.exceptions import (Timeout,ConnectionError,HTTPError,RequestException)
+from sync.utils import create_headers 
 
+class PUshUnsyncedData:
 
-class PushUnsyncedData():
+    def __init__(self,endpoint=f"{settings.CLOUD_URL}/sync/cloud-data-endpoint/",source=settings.SOURCE,
+                 batch_quantity = settings.SYNC_BATCH,timeout = settings.SYNC_TIMEOUT):
 
-    
-
-    def __init__(self,endpoint=settings.CLOUD_URL,source=settings.SOURCE):
-        self.endpoint =endpoint
+        self.endpoint = endpoint
         self.source = source
+        self.batch_quantity = batch_quantity
+        self.timeout = timeout
 
-    def mark_items(self,items, message, status):
-          for item in items:
-            item.last_attempt = timezone.now()
-            item.error_message = message
-            item.status = status
-            item.save(update_fields =[
-                "last_attempt",
-                "error_message",
-                "status"
-            ])
-    def mark_logs(self,log,status,message,failed_count=0,synced_count=0):
+    def mark_logs(self,log,status,message,synced=0,failed=0):
         log.status = status
-        log.message = message
-        log.failed_count = failed_count
-        log.synced_count = synced_count
+        log.message= message
+        log.synced_count = synced
+        log.failed_count = failed
         log.finished_at = timezone.now()
-        log.save(update_fields =[
+        log.save(update_fields = [
             "status",
             "message",
-            "failed_count",
             "synced_count",
+            "failed_count",
             "finished_at"
         ])
 
-    def send_data(self,request):
-        headers = create_headers(request)
-        items = SyncQueue.objects.filter(status__in = [SyncQueue.PENDING,SyncQueue.FAILED])
-        log = SyncLog.objects.create(status = SyncLog.RUNNING)
-
-        if not items.exists():
-            self.mark_logs(log,SyncLog.SUCCESS,"No items available for synchronization")
-            return
-
-        batch = []
-
+    def mark_items(self,items,status,error_message):
         for item in items:
-            batch.append({
-                "queue_id":str(item.id),
-                "source":self.source,
-                "app":item.app_label,
-                "model":item.model_name,
-                "action":item.action,
-                "object_id":item.object_id,
-                "data":item.payload
-            })
+            item.status = status
+            item.error_message= error_message
+            item.last_attempt = timezone.now()
+            item.save(update_fields = [
+                "status",
+                "error_message",
+                "last_attempt"
+            ])
+    def send_batch(self,batch,batch_items,headers):
 
+        failed = 0
+        synced = 0
+        missing = 0
         try:
-            response = requests.post(self.endpoint,json=batch,headers=headers,timeout = 45)
+
+            response = requests.post(self.endpoint,headers=headers,json=batch,
+                                     params={"source":self.source},timeout=self.timeout)
             response.raise_for_status()
             results = response.json()
 
-            failed =0
-            synced = 0
-
             for result in results:
                 try:
-                    item = SyncQueue.objects.get(id=result["queue_id"])
+                    item = SyncQueue.objects.get(id = result.get("queue_id"))
                 except SyncQueue.DoesNotExist:
-                    continue
-                
+                    missing += 1
+
                 item.last_attempt = timezone.now()
 
                 if result.get("success"):
-                        synced += 1
-
-                        item.delete()
-                        continue
+                    synced += 1
+                    item.delete()
+                    continue
                 else:
-                        failed += 1
+                    failed += 1
 
-                        item.error_message = result["message"]
-                        item.status = (
-                            "FAILED"
-                            if result.get("retry") else
-                            "PENDING"
-                        )
-                item.save(update_fields=[
-                    "last_attempt",
-                    "error_message",
-                    "status"
-                ])
-            log_status = SyncLog.SUCCESS if failed == 0 else SyncLog.PARTIAL
-
-            self.mark_logs(log,log_status,
-                           f"{synced} record(s) successfuly synced\n"
-                           f"{failed} record(s) failed",
-                           failed_count=failed,
-                           synced_count=synced)
-            
+                    item.error_message = result.get("message")
+                    item.status = (SyncQueue.PENDING
+                                    if result.get("retry") else
+                                    SyncQueue.FAILED)
+                item.save(update_fields= [
+                        "last_attempt",
+                        "error_message"
+                        "status"
+                    ])
+            return failed,synced,missing
 
         except Timeout:
-            error = "connection timeout"
-            self.mark_items(items,error,SyncQueue.PENDING) 
-            self.mark_logs(log,SyncLog.FAILED,error,failed_count=items.count())
+            error = "Connection time to the cloud is out"
+            self.mark_items(batch_items,error,SyncQueue.PENDING)
+            return len(batch_items),0,0
         except ConnectionError:
-            error = "Unable to connect to the cloud server"
-            self.mark_items(items,error,SyncQueue.PENDING)
-            self.mark_logs(log,SyncLog.FAILED,error,failed_count=items.count())
+            error = "Unable to connect to the cloud server .Please check your network"
+            self.mark_iems(batch_items,error,SyncQueue.PENDING)
+            return len(batch_items),0,0
         except HTTPError as e:
             error = str(e)
-            self.mark_items(items,error,SyncQueue.FAILED)
-            self.mark_logs(log,SyncLog.FAILED,error,failed_count=items.count())
-
+            self.mark_items(batch_items,error,SyncQueue.FAILED)
+            return len(batch_items),0,0
         except RequestException as e:
             error = str(e)
-            self.mark_items(items,error,SyncQueue.FAILED) 
-            self.mark_logs(log,SyncLog.FAILED,error,failed_count=items.count())
-       
+            self.mark_items(batch_items,error,SyncQueue.FAILED)
+            return len(batch_items),0,0
         except Exception as e:
             error = str(e)
-            self.mark_items(items,error,SyncQueue.FAILED)
-            self.mark_logs(log,SyncLog.FAILED,error,failed_count=items.count())
+            self.mark_items(batch_items,error,SyncQueue.FAILED)
+            return len(batch_items),0,0
+
+    def send_data(self,request):
+        headers = create_headers(request)
+        items = SyncQueue.objects.filter(status__in = [SyncQueue.PENDING,SyncQueue.FAILED ])
+        log = SyncLog.objects.create(status = SyncLog.RUNNING)
+
+        if not items.exists():
+            self.mark_logs(log,SyncLog.SUCCESS,"No items available to be synchronized")
+
+        batch = []
+        batch_items = []
+
+        total_failed = 0
+        total_synced = 0
+        total_missing = 0
+        for item in items.iterator():
+            batch.append({
+                "queue_id":str(item.id),
+                "app_label":item.app_label,
+                "model_name":item.model_name,
+                "object_id":str(item.object_id),
+                "action":item.action,
+                "payload":item.payload
+
+            })
+
+            batch_items.append(item)
+
+            if len(batch) == self.batch_quantity:
+                failed,synced,missing = self.send_batch(batch,batch_items,headers)
+
+                total_synced += synced
+                total_failed += failed
+                total_missing += missing
+
+                batch= []
+                batch_items = []
+        if batch:
+            failed,synced,missing = self.send_batch(batch.batch_items,headers)
+            total_failed += failed
+            total_synced += synced
+            total_missing += missing
+
+        if total_failed > 0:
+            log_status = SyncLog.PARTIAL
+        elif total_missing > 0:
+            log_status = SyncLog.PARTIAL
+        else:
+            log_status = SyncLog.SUCCESS
+
+        message = (f"{total_synced} item(s) were successfully synced\n",
+                   f"{total_failed} items(s) failed\n",
+                   f"{total_missing} items were missing\n")
+        self.mark_logs(log,log_status,message,synced = total_synced,failed=total_failed)
+
+
+def trigger_sync(request):
+    pusher = PUshUnsyncedData()
+    return pusher.send_data
+            
+                           
+                    
+            
+            
+                    
+            
+
+            
 
         
         

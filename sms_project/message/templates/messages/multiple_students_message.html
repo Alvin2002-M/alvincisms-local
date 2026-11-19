@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Send message to multiple students</title>
+    </head>
+    <body style="background-color: f5f7fa;">
+        <h2>Send messages to multiple students</h2>
+
+        
+
+       
+            <p><strong
+                style="  background: linear-gradient(90deg, green, #fff, green);
+                         background-size: 200% auto;
+                         color: transparent;
+                         background-clip: text;
+                         -webkit-background-clip: text;
+                         animation: shimmer 2s linear infinite;">select the students whose parents 
+                         you want to send the message.You can search
+                        or filter by class and stream</strong></p>
+                <style>
+                    @keyframes shimmer {
+                   to {
+                      background-position: 200% center;
+                      }
+                    }
+</style>
+        <form method="get">
+
+
+            <div class="filters"
+            style="margin-bottom: 20px;">
+                 <label for="student-search">search</label>
+                 <input type="text"
+                      id="studentSearch"
+                      placeholder="search by name or admission">
+                 <button type="button" id="searchButton">search</button>
+
+                 <label for="select-class">class</label>
+                 <select name="classFilter" id="classFilter">
+                     <option value="">All classes</option>
+                     {%for student_class in classes%}
+                     <option value="{{student_class.id}}">{{student_class.name}}</option>
+                     {%endfor%}
+                 </select>
+
+                 <label for="select-stream">stream</label>
+                 <select name="streamFilter" id="streamFilter">
+                     <option value="">All streams</option>
+                     {%for stream in streams%}
+                     <option value="{{steam.id}}">{{stream.name}}</option>
+                     {%endfor%}
+                 </select>
+            </div>
+        </form>
+
+        <form method="post">
+            <div>
+               <label>
+                  <input type="checkbox" id="selectAll">
+                  Select All visible
+               </label>
+            </div>
+            <div class="selected-count">
+                 selected:<span id="selectedCount">0</span>
+            </div>
+
+            <div  style="
+                     margin-bottom: 50px;">
+                <label for="message">
+                    <strong>Message</strong>
+                    <textarea name="message" 
+                              id="message"
+                              placeholder="Type your message...."
+                              required
+                              style="width: 300px;
+                                     height: 50px;
+                                     position: absolute;
+                                     resize: none;
+                                     z-index: 1000;
+                                     transition: width 0.2s, height 0.2s;
+                                     
+                                     "
+                                     onfocus="this.style.width='400px';
+                                              this.style.height='200px';
+                                              this.style.resize='both';"
+                                     onblur="this.style.width='250px';
+                                             this.style.height='50px';
+                                             this.style.resize='both;'"></textarea>
+                </label>
+                
+            </div>
+            <button type="submit">Send</button>
+       
+            <div class="student-list" id="studentList"
+            style=" border: 3px solid #ccc;
+                    border-radius: 6px;
+                    width: 30%;
+                    padding: 2px;
+                    max-height: 400px;
+                    overflow-y: auto;
+                    margin: 0 auto;
+                   
+                    ">
+                  {%for student in students%}
+                  <div class="student-item"
+                     data-name = "{{student.name|lower}}"
+                     data-admission = "{{student.admission_num}}"
+                     data-class = "{{student.student_class.id}}"
+                     data-stream = "{{student.stream.id}}"
+                     
+                     style="border: 2px solid black;">
+                
+                    <label for="">
+                       <input type="checkbox"
+                              name="students"
+                              class="student-checkbox"
+                              value="{{student.id}}">
+                           <span id="student-info">
+                              <strong>
+                                 {{student.name}}
+                              </strong>
+                               <br>
+                              Admission:{{student.admission_num}}
+                              |
+                              Class:{{student.student_class}}
+                              |
+                              Stream:{{student.stream}}
+                           </span>
+                    </label>
+                  </div>
+                  {%empty%}
+                  <p>No student found</p>
+                  {%endfor%}
+            </div>
+       
+            
+        </form>
+        <script>
+            const searchInput = document.getElementById("studentSearch");
+            const classFilter = document.getElementById("classFilter");
+            const streamFilter = document.getElementById("streamFilter");
+            const searchbutton = document.getElementById("searchButton");
+
+            const studentItems = document.querySelectorAll(".student-item");
+            const checkboxes = document.querySelectorAll(".student-checkbox");
+            const selectAll = document.getElementById("selectAll");
+            const selectedCount = document.getElementById("selectedCount");
+
+            function updateSelectedCount() {
+                const selected = document.querySelectorAll(
+                    ".student-checkbox:checked").length;
+                selectedCount.textContent = selected;
+            }
+
+            function filterStudents(){
+
+                const search = searchInput.value.trim();
+                const selectedClass = classFilter.value.trim();
+                const selectedStream = streamFilter.value.trim();
+
+                studentItems.forEach(function(item){
+                    const name = item.dataset.name;
+                    const admission = item.dataset.admission;
+                    const studentClass = item.dataset.class;
+                    const stream = item.dataset.stream;
+
+                    const matchesSearch = 
+                        name.includes(search)||
+                        admission.includes(search);
+                    
+                    const matchesClass =
+                         !selectedClass||
+                         studentClass === selectedClass;
+                    
+                    const matchesStream =
+                         !selectedStream||
+                         stream === selectedStream;
+
+                    if (matchesSearch &&
+                        matchesClass &&
+                        matchesStream
+                    ){
+                        item.style.display = "";
+                    } else {
+                        item.style.display = "none";
+                    }
+
+                });
+            }
+
+            searchInput.addEventListener("input",filterStudents);
+            classFilter.addEventListener("change",filterStudents);
+            streamFilter.addEventListener("change",filterStudents);
+            searchbutton.addEventListener("click",filterStudents);
+
+            checkboxes.forEach(function(checkbox){
+                checkbox.addEventListener("change",updateSelectedCount)
+            })
+
+            selectAll.addEventListener("change",function(){
+                studentItems.forEach(function(item){
+                    if (item.style.display !== "none"){
+                        const checkbox = item.querySelector(".student-checkbox");
+
+                        checkbox.checked = selectAll.checked;
+                    }
+                });
+                updateSelectedCount();
+            });
+
+
+
+        </script>
+    </body>
+    
+</html>

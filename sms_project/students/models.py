@@ -6,24 +6,30 @@ from core.models import BaseModel
 
 
 
+
+
 class Student(BaseModel):
 
     user = models.OneToOneField(CustomUser,on_delete=models.CASCADE,null=True)
-    first_name = models.CharField(max_length=100)
-    last_name = models.CharField(max_length=100)
-    full_name = models.CharField(max_length=200,null=True)
+    name = models.CharField(max_length=200,null=True)
     admission_num = models.CharField(max_length=10,unique=True)
+    gender = models.CharField(blank=True,null=True)
     age = models.IntegerField()
     admission_date = models.DateField(null=True)
-    student_class = models.ForeignKey('teachers.Class',on_delete=models.CASCADE,null=True)
-    stream = models.CharField(max_length=20)
+    student_class = models.ForeignKey("teachers.Class",on_delete=models.CASCADE,null=True)
+    stream = models.ForeignKey("teachers.Stream",on_delete=models.CASCADE ,max_length=20,null=True)
     parent_phone = models.IntegerField()
-    date_of_birth = models.DateField()
+    parent_name = models.CharField(blank=True,null=True)
+    parent_relationship = models.CharField(blank=True,null=True)
+    date_of_birth = models.DateField(null= True)
+    medical_notes = models.CharField(blank=True,null=True)
+    special_needs = models.CharField(blank=True,null=True)
+    home_area = models.CharField(blank=True,null=True)
+    alternative_phone = models.CharField(blank=True,null=True)
     active = models.BooleanField(default=True)
+    
 
-    def save(self, *args, **kwargs):
-       self.full_name = f"{self.first_name} {self.last_name}"
-       super().save(*args, **kwargs)
+    
 
 
 
@@ -64,6 +70,15 @@ class ClassSubject(BaseModel):
 
     class Meta:
         unique_together = ('grade', 'subject')
+
+
+
+class AdmissionSettings(BaseModel):
+
+    prefix = models.CharField(max_length=10,default = "ADM")
+    digits = models.PositiveIntegerField(default=4)
+    separator = models.CharField(default="/")
+    
 
 
     

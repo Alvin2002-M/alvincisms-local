@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from teachers.models import TeacherAssignment,Teacher,ClassTeacher,Class,Stream
-from teachers.forms import TeacherForm,AddTeacherForm,EditTeacherForm,AddTeacherAssignmentForm,AddClassTeacherForm,EditClassTeacherForm,AddClassForm,AddStreamForm
+from teachers.forms import TeacherForm,AddTeacherForm,EditTeacherForm,AddClassTeacherForm,EditClassTeacherForm,AddClassForm,AddStreamForm
 from collections import defaultdict
 from django.db.models import Q
 from results.models import Subject
@@ -30,13 +30,13 @@ def teachers_assignments(request):
     return render(request, "assignments.html", context)
 def add_teacher_assignment(request):
     if request.method == 'POST':
-        form = AddTeacherAssignmentForm(request.POST)
+        form = TeacherForm(request.POST)
         if form.is_valid():
             form.save()
             return redirect("teachers:teachers_assignments")
         print(form.errors)
     else:
-        form=AddTeacherAssignmentForm()
+        form=TeacherForm()
         
         
     return render(request, 'add_teacher_assignment.html',{'form':form})

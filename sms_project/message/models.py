@@ -27,6 +27,7 @@ class OutGoingSms(BaseModel):
     message_id = models.CharField(blank=True)
     status = models.CharField(max_length=10,choices=STATUS_CHOICE,default="PENDING")
     delivery_status = models.CharField(max_length=20,choices=DELIVERY_CHOICE,default="PENDING")
+    delivery_updated_at = models.DateTimeField(null=True)
     network_provider = models.CharField(blank=True)
     failure_reason = models.CharField(null=True,blank=True)
     
@@ -45,7 +46,7 @@ class SmsLogs(BaseModel):
 
 
     started_at = models.DateTimeField(auto_now_add=True)
-    message = models.TextField(blank=True,Null=True)
+    message = models.TextField(blank=True,null=True)
     finished_at = models.DateTimeField(blank=True,null=True)
     synced_count = models.PositiveIntegerField()
     failed_count = models.PositiveIntegerField()
@@ -72,10 +73,12 @@ class LogDelivery(BaseModel):
                      ("PARTIAL","Partial"),
                      ("FAILED","Failed"))
 
-    last_checked = models.DateTimeField()  
+    last_verified = models.DateTimeField(blank = True,null=True)
+    started_at = models.DateTimeField(auto_now_add=True,null=True)
+    last_checked = models.DateTimeField(blank=True,null=True) 
     status = models.CharField(default="RUNNING")
     delivered_count = models.PositiveIntegerField(default=0)
-    not_delvered_count = models.PositiveIntegerField(default=0)
+    not_delivered_count = models.PositiveIntegerField(default=0)
     failed_count = models.PositiveIntegerField(default=0)
     message = models.CharField(blank=True,null=True)
     total = models.PositiveIntegerField(default=0)

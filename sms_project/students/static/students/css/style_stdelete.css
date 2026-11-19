@@ -1,0 +1,12 @@
+.delete-student{
+    border: 2px solid black;
+    border-radius: 2mm;
+    padding: 8px;
+    height: 400px;
+    width: 50%;
+    margin: 0 auto;
+    text-align: center;
+    align-items: baseline;
+    background-color: black;
+    color: #f2f2f2;
+}

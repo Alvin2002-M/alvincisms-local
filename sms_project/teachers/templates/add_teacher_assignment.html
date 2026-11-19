@@ -9,43 +9,72 @@
 </head>
 
 <body>
-    {% if form.errors %}
+    {% if form.non_field_errors %}
     <div>
-        {{ form.errors }}
+        {% for error in form.non_field_errors %}
+             {{ error }}
+        {% enfor %}
     </div>
-{% endif %}
+    {% endif %}
 
 <form method="post">
     {% csrf_token %}
 
-    <h3>Teacher</h3>
-    {{form.teacher.label_tag}}
-    {{form.teacher}}
-    <hr>
-    <h3>Class</h3>
-    <!-- CLASS FIELD WITH HTMX -->
-    <select name="student_class"
-            id="id_student_class"
-            hx-get="{% url 'teachers:load_subjects' %}"
-            hx-trigger="change"
-            hx-target="#id_subject"
-            hx-swap="innerHTML">
 
-        {% for value, label in form.student_class.field.choices %}
-            <option value="{{ value }}">{{ label }}</option>
+    <div>
+        <h3>Teacher</h3>
+        {{form.teacher.label_tag}}
+        {{form.teacher}}
+
+        {% for error in form.teacher.errors %}
+              <p class="error">{{error}}</p>
         {% endfor %}
-    </select>
-    <hr>    
-    <h3>Stream</h3>
-    <!-- STREAM FIELD -->
-    {{form.stream.label_tag}}
-    {{form.stream}}
+    </div>
     <hr>
-    <h3>Subject</h3>
-    <!-- SUBJECT FIELD -->
-    <select name="subject" id="id_subject">
-        <option value="">---------</option>
-    </select>
+    <div>
+        <h3>Class</h3>
+        <!-- CLASS FIELD WITH HTMX -->
+        <select name="student_class"
+                id="id_student_class"
+                hx-get="{% url 'teachers:load_subjects' %}"
+                hx-trigger="change"
+                hx-target="#id_subject"
+                hx-swap="innerHTML">
+
+           {% for value, label in form.student_class.field.choices %}
+               <option value="{{ value }}">{{ label }}</option>
+           {% endfor %}
+        </select>
+        {% for error in form.student_class.errors %}
+              <p class="error">{{error}}</p>
+        {% endfor %}
+    </div>
+    
+    <hr>
+    <div>
+        <h3>Stream</h3>
+        <!-- STREAM FIELD -->
+        {{form.stream.label_tag}}
+        {{form.stream}}
+
+        {% for error in form.stream.errors %}
+            <p class="error">{{error}}</p>
+        {% endfor %}
+    </div>    
+    <hr>
+    <div> 
+        <h3>Subject</h3>
+        <!-- SUBJECT FIELD -->
+        <select name="subject" id="id_subject">
+              <option value="">---------</option>
+        </select>
+
+        {% for error in form.subject.errors %}
+             <p class="error">{{error}}</p>
+        {% endfor %}
+
+    </div>
+   
 
     <button type="submit">Save</button>
 </form>

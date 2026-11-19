@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>listing for messages</title>
+    </head>
+    <body>
+        <div class="message-destination">
+            <p>choose where to send message</p>
+             <label for="">
+                <input type="radio"
+                       name="destination"
+                       id="class"
+                       value="class">class
+             </label>
+
+             <label for="">
+                <input type="radio"
+                       name="destination"
+                       id="stream"
+                       value="stream">stream
+             </label>
+        </div>
+        <div name="list-classes" id="listClasses" style="display: none;">
+            <p>Students as per classes</p>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for class in classes%}
+                    <tr>
+                        <td>{{class.name}}</td>
+                        <td><a href="{%url 'message:create_class_messages' class.id%}">send message</a></td>
+                       
+                        
+                    </tr>
+                     {%empty%}
+                     <tr>
+                         <td colspan="2">No classes yet .Please create some.</td>
+                     </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+        <div  name='list-streams' id='listStreams' style="display: none;">
+            <p>Students as per stream</p>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Stream</th>
+                        <th>message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for stream in streams%}
+                    <tr>
+                        <td>{{stream.grade}}{{stream.name}}</td>
+                        <td><a href="{%url 'message:create_stream_messages' stream.id%}">send message</a></td>
+                    </tr>
+                    {%empty%}
+                    <tr>
+                        <td colspan="2"> No streams yet.Please add some.</td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+        <script>
+            const listClass = document.getElementById("listClasses");
+            const listStream = document.getElementById("listStreams");
+            const classInput = document.getElementById("class");
+            const streamInput = document.getElementById("stream");
+
+            classInput.addEventListener("change",function(){
+                if (this.checked){
+                    listClass.style.display = "";
+                    listStream.style.display = "none";}
+
+            });
+
+            streamInput.addEventListener("change",function(){
+                if (this.checked){
+                    listStream.style.display = "";
+                    listClass.style.display = "none";}
+            });
+        </script>
+        
+    </body>
+</html>
